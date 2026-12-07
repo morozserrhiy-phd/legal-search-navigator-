@@ -1,4 +1,4 @@
-Python
+
 from collections import deque
 import csv
 import io
