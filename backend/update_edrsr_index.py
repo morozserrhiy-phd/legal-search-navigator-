@@ -57,5 +57,5 @@ def main():
         json.dump({"updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "records": recs}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Оновлено: {len(recs)} записів ВС (постанов: {len(post)}) у {OUT}")
 
-if name == "__main__":
+if __name__ == "__main__":
     main()
