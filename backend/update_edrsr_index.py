@@ -58,7 +58,7 @@ def process_zip(zip_path):
                 if not doc_id:
                     continue
 
-                if "верховний суд" in court_name.lower() and len(sc_records) < MAX_JSON_RECORDS:
+                if ("верховн" in court_name.lower() or "касаційн" in court_name.lower()) and len(sc_records) < MAX_JSON_RECORDS:
                     sc_records.append({
                         "doc_id": doc_id,
                         "cause_num": cause_num,
