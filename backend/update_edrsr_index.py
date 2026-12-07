@@ -110,7 +110,7 @@ def process_zip(zip_bytes: bytes) -> None:
                     )
                     batch.clear()
 court_low = court_name.lower()
-                if "верховн" in court_low or "касаційн" in court_low:
+            if "верховн" in court_low or "касаційн" in court_low:
                     rec = {
                         "doc_id": doc_id,
                         "cause_num": cause_num,
