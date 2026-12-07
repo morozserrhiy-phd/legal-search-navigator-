@@ -100,5 +100,5 @@ def main():
             os.remove(tmp_zip)
 
 
-if name == "__main__":
+if __name__ == "__main__":
     main()
