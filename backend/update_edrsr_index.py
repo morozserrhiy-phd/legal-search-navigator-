@@ -106,11 +106,23 @@ def process_zip(zip_bytes: bytes) -> None:
                 if len(batch) >= 10000:
                     cur.executemany(
                         "INSERT OR REPLACE INTO decisions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        batch,cat_code = (row.get("category_code") or "").strip()
+                cat_name = categories.get(cat_code, "")
+                judge = (row.get("judge") or "").strip()
+
+                review_url = f"https://reyestr.court.gov.ua/Review/{doc_id}"
+                rtf_url = (row.get("doc_url") or "").strip()
+
+                batch.append((doc_id, cause_num, court_name, adj_date, doc_type, justice_name, cat_name, judge, review_url))
+                if len(batch) >= 10000:
+                    cur.executemany(
+                        "INSERT OR REPLACE INTO decisions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         batch,
                     )
                     batch.clear()
-court_low = court_name.lower()
-            if "верховн" in court_low or "касаційн" in court_low:
+
+                court_low = court_name.lower()
+                if "верховн" in court_low or "касаційн" in court_low:
                     rec = {
                         "doc_id": doc_id,
                         "cause_num": cause_num,
@@ -139,6 +151,7 @@ court_low = court_name.lower()
         conn.commit()
         conn.close()
 
+    # Формуємо підсумковий список: спочатку найсвіжіші постанови ВС, добираємо інші лише якщо менше ліміту
     sc_records = list(sc_postanovy)
     if len(sc_records) < MAX_JSON_RECORDS:
         need = MAX_JSON_RECORDS - len(sc_records)
@@ -172,3 +185,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+                    )
+                    batch.clear()
