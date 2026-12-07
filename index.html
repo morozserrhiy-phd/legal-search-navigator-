@@ -1,0 +1,75 @@
+document.getElementById("progressText").textContent = ${done} / ${total} пунктів (${pct}%);
+        document.getElementById("statusBadge").textContent = done === 0 ? "Чернетка" : (done === total ? "Верифіковано" : "У роботі");
+        document.getElementById("trackerCount").textContent = String(state.sources.length);
+      }
+
+      function renderSteps() {
+        const wrap = document.getElementById("stepsContainer");
+        wrap.innerHTML = STEPS.map((st, si) => `
+          <div class="step-item">
+            <h4>${esc(st.title)}</h4>
+            ${st.items.map((txt, ii) => {
+              const id = s${si}_${ii};
+              return <label class="check-row"><input type="checkbox" data-cid="${id}" ${state.checks[id] ? "checked" : ""}/><span>${esc(txt)}</span></label>;
+            }).join("")}
+          </div>
+        `).join("");
+        wrap.querySelectorAll("input[data-cid]").forEach((cb) => {
+          cb.addEventListener("change", () => { state.checks[cb.dataset.cid] = cb.checked; save(); renderProgress(); });
+        });
+      }
+
+      function renderTracker() {
+        const tb = document.getElementById("trackerBody");
+        if (!state.sources.length) {
+          tb.innerHTML = <tr><td colspan="5" style="color:var(--slate-500);">Поки що немає доданих джерел. Знайдіть постанову ВС вище та натисніть «+ У трекер» або додайте закон вручну.</td></tr>;
+          renderProgress();
+          return;
+        }
+        tb.innerHTML = state.sources.map((s, idx) => `
+          <tr>
+            <td><strong>${esc(s.title)}</strong>${s.url ? <br><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Відкрити джерело ↗</a> : ""}</td>
+            <td>Рівень ${esc(s.level || "1")}</td>
+            <td>${esc(s.checkedAt || "")}</td>
+            <td>${esc(s.note || "")}</td>
+            <td class="no-print"><button class="btn sm" data-del="${idx}" type="button">✕</button></td>
+          </tr>
+        `).join("");
+        tb.querySelectorAll("button[data-del]").forEach((b) => {
+          b.addEventListener("click", () => { state.sources.splice(Number(b.dataset.del), 1); save(); renderTracker(); });
+        });
+        renderProgress();
+      }
+
+      function addRecordToTracker(m, tag) {
+        const parts = [m.justice, m.category, m.judge ? ("Суддя: " + m.judge) : ""].filter(Boolean);
+        state.sources.push({
+          title: ${m.type || "Постанова"} (${m.court || "ВС"}) від ${m.date || "—"} у справі № ${m.cause_num || m.doc_id},
+          level: "1",
+          checkedAt: new Date().toISOString().slice(0, 10),
+          url: m.url || https://reyestr.court.gov.ua/Review/${m.doc_id},
+          note: parts.join(" • ") || tag
+        });
+        save();
+        renderTracker();
+        toast("Додано до протоколу");
+      }
+
+      function renderSearch() {
+        const q = (document.getElementById("edrsrQuery").value || "").trim();
+        const jFilter = (document.getElementById("justiceFilter").value || "").trim().toLowerCase();
+        const box = document.getElementById("searchResults");
+        if (!q && !jFilter) {
+          box.innerHTML = <div class="res-box res-info">Введіть номер справи (напр. <code>903/602/24</code>), ключове слово теми (напр. <code>кредит</code>, <code>земельн</code>) або натисніть кнопку теми вище.</div>;
+          return;
+        }
+        const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+        const all = edrsrIndex.filter((r) => {
+          if (jFilter && !String(r.justice || "").toLowerCase().includes(jFilter)) return false;
+          if (!tokens.length) return true;
+          const hay = [r.cause_num, r.doc_id, r.category, r.justice, r.court, r.judge, r.type].filter(Boolean).join(" ").toLowerCase();
+          return tokens.every((t) => hay.includes(t));
+        });
+        const shown = all.slice(0, 20);
+        if (!shown.length) {
+          const link = /^\d{6,12}$/.test(q) ? https://reyestr.court.gov.ua/Review/${encodeURIComponent(q)} : https://www.google.com/search?q=${encodeURIComponent("site:reyestr.court.gov.ua " + q)};
