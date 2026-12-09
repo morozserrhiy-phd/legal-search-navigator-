@@ -50,7 +50,11 @@
     /* Автоматичний 5-кроковий степпер маршруту */
     .stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
     @media (max-width: 720px) { .stepper { grid-template-columns: repeat(2, 1fr); } }
-    .st-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; transition: all 0.2s; }
+    .st-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; transition: all 0.2s; cursor: pointer; user-select: none; }
+    .st-box:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(37,99,235,0.12); }
+    .st-box:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    @keyframes stepFlash { 0% { box-shadow: 0 0 0 3px rgba(37,99,235,0.45); } 100% { box-shadow: 0 1px 3px rgba(15,23,42,0.05); } }
+    .card-flash { animation: stepFlash 1.1s ease-out; }
     .st-box.done { background: var(--green-soft); border-color: var(--green-border); }
     .st-num { width: 24px; height: 24px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .st-box.done .st-num { background: var(--green); border-color: var(--green); color: #fff; }
@@ -191,11 +195,11 @@
   <main>
     <!-- АВТОМАТИЧНА 5-КРОКОВА ЛІНІЯ МАРШРУТУ -->
     <div class="stepper" id="autoStepper">
-      <div class="st-box" id="st1"><div class="st-num">1</div><div><div class="st-title">Питання</div><div class="st-sub">Маршрут</div></div></div>
-      <div class="st-box" id="st2"><div class="st-num">2</div><div><div class="st-title">Закони ВРУ</div><div class="st-sub">Норми НПА</div></div></div>
-      <div class="st-box" id="st3"><div class="st-num">3</div><div><div class="st-title">База ВС</div><div class="st-sub">Постанови</div></div></div>
-      <div class="st-box" id="st4"><div class="st-num">4</div><div><div class="st-title">Аудит тексту</div><div class="st-sub">ШІ / ЄДРСР</div></div></div>
-      <div class="st-box" id="st5"><div class="st-num">5</div><div><div class="st-title">Протокол</div><div class="st-sub">PDF-звіт</div></div></div>
+      <div class="st-box" id="st1" role="button" tabindex="0" title="Перейти до введення питання"><div class="st-num">1</div><div><div class="st-title">Питання</div><div class="st-sub">Маршрут</div></div></div>
+      <div class="st-box" id="st2" role="button" tabindex="0" title="Перейти до законів ВРУ у маршруті"><div class="st-num">2</div><div><div class="st-title">Закони ВРУ</div><div class="st-sub">Норми НПА</div></div></div>
+      <div class="st-box" id="st3" role="button" tabindex="0" title="Перейти до пошуку по базі Верховного Суду"><div class="st-num">3</div><div><div class="st-title">База ВС</div><div class="st-sub">Постанови</div></div></div>
+      <div class="st-box" id="st4" role="button" tabindex="0" title="Перейти до аудиту тексту ЄДРСР / ШІ"><div class="st-num">4</div><div><div class="st-title">Аудит тексту</div><div class="st-sub">ШІ / ЄДРСР</div></div></div>
+      <div class="st-box" id="st5" role="button" tabindex="0" title="Перейти до протоколу та PDF-звіту"><div class="st-num">5</div><div><div class="st-title">Протокол</div><div class="st-sub">PDF-звіт</div></div></div>
     </div>
 
     <section class="panel active" id="panel-route">
@@ -249,6 +253,7 @@
             </div>
             <div class="field"><label for="caseDate">Дата виникнення правовідносин</label><input id="caseDate" type="date" /></div>
             <div class="field"><label for="caseDisputeDate">Дата порушення / звернення</label><input id="caseDisputeDate" type="date" /></div>
+            <div class="field"><label for="caseDecisionDate">Дата обраного рішення ВС (авто)</label><input id="caseDecisionDate" type="date" /></div>
           </div>
           <div class="toggles" style="margin-top:10px;">
             <label class="toggle-box"><input type="checkbox" id="flagAI" /><span><strong>Залучався ШІ</strong> — проженіть текст через аудит на 2-й вкладці</span></label>
@@ -521,7 +526,7 @@
       ]);
 
       let state = {
-        caseCode: "", caseBranch: "Цивільне / договірне право", caseDate: "", caseDisputeDate: "",
+        caseCode: "", caseBranch: "Цивільне / договірне право", caseDate: "", caseDisputeDate: "", caseDecisionDate: "",
         lastQuestion: "", theme: "light",
         flags: { ai: false, martial: false, echr: false },
         stages: { q: false, laws: false, sc: false, audit: false, report: false },
@@ -614,7 +619,8 @@
 
       function renderPassportSummary() {
         const parts = [state.caseCode || "Без коду", state.caseBranch];
-        if (state.caseDate) parts.push(fmtDateUA(state.caseDate));
+        if (state.caseDecisionDate) parts.push("рішення від " + fmtDateUA(state.caseDecisionDate));
+        else if (state.caseDate) parts.push(fmtDateUA(state.caseDate));
         document.getElementById("passportSummaryPill").textContent = parts.join(" • ");
       }
 
@@ -899,6 +905,54 @@
         navigator.clipboard.writeText(formatCitation(m)).then(() => toast("Цитату скопійовано")).catch(() => toast("Не вдалося скопіювати"));
       }
 
+      function makeAnonCaseCode(m) {
+        const j = (m.justice || "").toLowerCase();
+        let pref = "ВС";
+        if (j.includes("цивільн")) pref = "ЦИВ";
+        else if (j.includes("кримінальн")) pref = "КРМ";
+        else if (j.includes("адміністративн")) pref = "АДМ";
+        else if (j.includes("господарськ")) pref = "ГСП";
+        const year = (m.date || "").slice(0, 4) || String(new Date().getFullYear());
+        const raw = `${m.doc_id || ""}|${m.cause_num || ""}|${m.date || ""}`;
+        let h = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          h ^= raw.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        const token = ((h >>> 0).toString(16).toUpperCase()).padStart(8, "0").slice(0, 6);
+        return `ANON-${pref}-${year}-${token}`;
+      }
+
+      function mapJusticeToBranch(justice) {
+        const j = (justice || "").toLowerCase();
+        if (j.includes("цивільн")) return "Цивільне / договірне право";
+        if (j.includes("адміністративн")) return "Адміністративне право";
+        if (j.includes("господарськ")) return "Господарське право";
+        if (j.includes("кримінальн")) return "Кримінальний процес";
+        return null;
+      }
+
+      function encryptCaseToPassport(m, btnEl) {
+        const code = makeAnonCaseCode(m);
+        const isoDate = (m.date || "").slice(0, 10);
+        const mappedBranch = mapJusticeToBranch(m.justice);
+        state.caseCode = code;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) state.caseDecisionDate = isoDate;
+        if (mappedBranch) state.caseBranch = mappedBranch;
+
+        document.getElementById("caseCode").value = state.caseCode;
+        document.getElementById("caseDecisionDate").value = state.caseDecisionDate || "";
+        document.getElementById("caseBranch").value = state.caseBranch;
+        const det = document.getElementById("passportDetails");
+        if (det) det.open = true;
+
+        markStage("sc");
+        save();
+        renderPassportSummary();
+        if (btnEl) { btnEl.textContent = "✓ В паспорті"; btnEl.className = "btn sm added"; }
+        toast(`🔐 Шифр ${code} + дата ${fmtDateUA(state.caseDecisionDate)} додані в паспорт кейсу`);
+      }
+
       function buildCleanPrintSheet() {
         const today = fmtDateUA(new Date().toISOString().slice(0, 10));
         const doneRisks = RISK_CHECKS.filter((r) => state.risks[r.id]).length;
@@ -934,6 +988,7 @@
               <div><strong>Галузь права:</strong> ${esc(state.caseBranch)}</div>
               <div><strong>Дата виникнення правовідносин:</strong> ${esc(fmtDateUA(state.caseDate))}</div>
               <div><strong>Дата порушення / звернення:</strong> ${esc(fmtDateUA(state.caseDisputeDate))}</div>
+              <div><strong>Дата обраного рішення ВС:</strong> ${esc(fmtDateUA(state.caseDecisionDate))}</div>
               <div style="grid-column:1/-1;"><strong>Спецмаркери:</strong> ${esc(flagsTxt)}</div>
               <div style="grid-column:1/-1;"><strong>Юридичне питання:</strong> ${esc(state.lastQuestion || "—")}</div>
             </div>
@@ -1003,6 +1058,7 @@
                 <div class="btn-row no-print" style="margin-top:5px;">
                   <a class="btn sm" href="${esc(m.url || ("https://reyestr.court.gov.ua/Review/" + m.doc_id))}" target="_blank" rel="noopener noreferrer">ЄДРСР ↗</a>
                   <button class="btn sm" data-topcite="${i}" type="button">Цитата</button>
+                  <button class="btn sm" data-toppass="${i}" type="button" title="Зашифрувати справу та вставити дату в паспорт кейсу">🔐 В паспорт</button>
                   <button class="btn sm ${isInTracker(m) ? "added" : "primary"}" data-topadd="${i}" type="button">${isInTracker(m) ? "✓ У трекері" : "+ У трекер"}</button>
                 </div>
               </div>
@@ -1062,6 +1118,7 @@
 
         box.querySelectorAll("a[data-lawlink]").forEach((a) => a.addEventListener("click", () => markStage("laws")));
         box.querySelectorAll("button[data-topcite]").forEach((b) => b.addEventListener("click", () => copyCitation(top3[Number(b.dataset.topcite)])));
+        box.querySelectorAll("button[data-toppass]").forEach((b) => b.addEventListener("click", () => encryptCaseToPassport(top3[Number(b.dataset.toppass)], b)));
         box.querySelectorAll("button[data-topadd]").forEach((b) => b.addEventListener("click", () => addRecordToTracker(top3[Number(b.dataset.topadd)], "Маршрут ВС", b)));
         document.getElementById("btnOpenRouteSC").addEventListener("click", () => {
           document.getElementById("justiceFilter").value = ""; document.getElementById("typeFilter").value = "";
@@ -1146,6 +1203,7 @@
                 <div class="btn-row" style="margin-top:0;">
                   <a class="btn sm" href="${esc(m.url || ("https://reyestr.court.gov.ua/Review/" + m.doc_id))}" target="_blank" rel="noopener noreferrer">ЄДРСР ↗</a>
                   <button class="btn sm" data-cite="${idx}" type="button">Цитата</button>
+                  <button class="btn sm" data-pass="${idx}" type="button" title="Зашифрувати справу та вставити дату в паспорт кейсу">🔐 В паспорт</button>
                   <button class="btn sm ${isInTracker(m) ? "added" : "primary"}" data-add="${idx}" type="button">${isInTracker(m) ? "✓ У трекері" : "+ У трекер"}</button>
                 </div>
               </div>
@@ -1153,6 +1211,7 @@
           `).join("") + moreBtn;
 
         box.querySelectorAll("button[data-cite]").forEach((b) => b.addEventListener("click", () => copyCitation(shown[Number(b.dataset.cite)])));
+        box.querySelectorAll("button[data-pass]").forEach((b) => b.addEventListener("click", () => encryptCaseToPassport(shown[Number(b.dataset.pass)], b)));
         box.querySelectorAll("button[data-add]").forEach((b) => b.addEventListener("click", () => addRecordToTracker(shown[Number(b.dataset.add)], "База ВС ДСАУ", b)));
         const moreEl = document.getElementById("btnShowMore");
         if (moreEl) moreEl.addEventListener("click", () => { searchLimit += 20; renderSearch(true); });
@@ -1269,6 +1328,47 @@
         save(); applyTheme();
       });
       document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+      function jumpToCard(tabName, targetId, focusId) {
+        switchTab(tabName);
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          const card = el ? (el.closest(".card") || el) : null;
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+            card.classList.remove("card-flash");
+            void card.offsetWidth;
+            card.classList.add("card-flash");
+          }
+          if (focusId) {
+            const inp = document.getElementById(focusId);
+            if (inp) inp.focus({ preventScroll: true });
+          }
+        }, 40);
+      }
+      const stepperActions = {
+        st1: () => jumpToCard("route", "quickQuery", "quickQuery"),
+        st2: () => {
+          const res = document.getElementById("routeResult");
+          if (res && res.children.length) {
+            jumpToCard("route", "routeResult");
+          } else {
+            jumpToCard("route", "quickQuery", "quickQuery");
+            toast("Введіть питання і натисніть «Побудувати маршрут»");
+          }
+        },
+        st3: () => jumpToCard("tracker", "edrsrQuery", "edrsrQuery"),
+        st4: () => jumpToCard("tracker", "aiText", "aiText"),
+        st5: () => jumpToCard("tracker", "trackerBody")
+      };
+      Object.entries(stepperActions).forEach(([id, fn]) => {
+        const box = document.getElementById(id);
+        if (!box) return;
+        box.addEventListener("click", fn);
+        box.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); }
+        });
+      });
       const qVal = () => (document.getElementById("quickQuery").value || "").trim();
 
       document.getElementById("btnBuildRoute").addEventListener("click", renderRouteResult);
@@ -1333,7 +1433,7 @@
           `ПРОТОКОЛ ВЕРИФІКАЦІЇ ПРАВОВОГО ПОШУКУ (ІПП № 20, v2.6)`,
           `Кейс (анонімізовано): ${state.caseCode || "—"} | Галузь: ${state.caseBranch}`,
           state.lastQuestion ? `Юридичне питання: ${state.lastQuestion}` : "",
-          `Дати: виникнення ${fmtDateUA(state.caseDate)}, порушення ${fmtDateUA(state.caseDisputeDate)}`,
+          `Дати: виникнення ${fmtDateUA(state.caseDate)}, порушення ${fmtDateUA(state.caseDisputeDate)}, рішення ВС ${fmtDateUA(state.caseDecisionDate)}`,
           `Світлофор ризиків: ${doneRisks} / ${RISK_CHECKS.length} (${doneRisks === RISK_CHECKS.length ? "ВЕРИФІКОВАНО" : "ЧЕРНЕТКА"})`,
           ``,
           `ВЕРИФІКОВАНІ ДЖЕРЕЛА (${state.sources.length}):`,
@@ -1368,7 +1468,7 @@
         save(); renderPassportSummary(); toast("Приклад кейсу завантажено");
       });
 
-      ["caseCode", "caseBranch", "caseDate", "caseDisputeDate"].forEach((id) => {
+      ["caseCode", "caseBranch", "caseDate", "caseDisputeDate", "caseDecisionDate"].forEach((id) => {
         document.getElementById(id).addEventListener("change", (e) => {
           state[id] = e.target.value; save(); renderPassportSummary();
           if (lastRouteQuery) renderRouteResult();
@@ -1380,7 +1480,7 @@
 
       load();
       applyTheme();
-      ["caseCode", "caseBranch", "caseDate", "caseDisputeDate"].forEach((id) => { if (state[id]) document.getElementById(id).value = state[id]; });
+      ["caseCode", "caseBranch", "caseDate", "caseDisputeDate", "caseDecisionDate"].forEach((id) => { if (state[id]) document.getElementById(id).value = state[id]; });
       document.getElementById("flagAI").checked = Boolean(state.flags.ai);
       document.getElementById("flagMartial").checked = Boolean(state.flags.martial);
       document.getElementById("flagEchr").checked = Boolean(state.flags.echr);
