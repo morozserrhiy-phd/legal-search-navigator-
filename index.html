@@ -220,6 +220,7 @@
         <button class="btn sm" id="btnBarCopyCode" type="button" style="display:none;">📋 Шифр</button>
         <button class="btn sm" id="btnBarEditPassport" type="button">✏️ Паспорт</button>
         <button class="btn sm primary" id="btnBarQuickPrint" type="button">📄 PDF</button>
+        <button class="btn sm danger" id="btnBarClearPassport" type="button" style="display:none;" title="Скинути активний кейс">✕</button>
       </div>
     </div>
 
@@ -494,6 +495,167 @@
         "чи","як","яка","який","яке","які","що","де","коли","хто","чому","під","час","для","про","або","та","і","й","на","за","при","від","до","по","із","зі","в","у","з","о","не","ні","це","цей","ця","ці","той","така","такий","можна","треба","потрібно","буде","було","був","була","були","є","україни","україна","свіжа","актуальна","нова","практика","верховного","суду","вс","рішення","постанова","постанови","ухвала","ухвали","стаття","статті","ст","кодексу","кодекс","закону","закон","також","між","після","перед","через","над","його","її","їх","свої","свій","розмір","порядок","умови","питання","оскаржити","стягнути","отримати","подати","визнати","поновилася","поновилась","збільшити","зменшити","спливу","строку","строк","право","права","знайти","покажи","яку","стан","стану"
       ]);
 
+      const ECHR_LANDMARK_CASES = [
+        {
+          id: "001-85683", name: "Ponomaryov v. Ukraine", app: "№ 3236/03", date: "2008-04-03",
+          articles: "Art. 6 § 1 (правова визначеність)",
+          topics: ["limitation", "credit", "commercial", "echr"],
+          kw: ["давніст", "строк", "поновлен", "кредит", "борг", "визначеніст", "апеляц"],
+          summaryUA: "Поновлення пропущених процесуальних строків без вагомих підстав порушує принцип правової визначеності (ст. 6 § 1 Конвенції).",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-85683", urlUa: ""
+        },
+        {
+          id: "001-58079", name: "Stubbings and Others v. the United Kingdom", app: "№ 22083/93", date: "1996-10-22",
+          articles: "Art. 6 § 1 (позовна давність)",
+          topics: ["limitation", "credit", "dtp"],
+          kw: ["давніст", "позовн", "строк", "кредит", "шкод"],
+          summaryUA: "Базовий стандарт ЄСПЛ (цитується ВП ВС): строки позовної давності забезпечують юридичну визначеність та захист від застарілих вимог.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-58079", urlUa: ""
+        },
+        {
+          id: "001-226421", name: "Stativka v. Ukraine", app: "№ 31618/12", date: "2023-07-13",
+          articles: "Art. 6 § 1 (строки звернення до суду)",
+          topics: ["labor", "limitation", "pension"],
+          kw: ["строк", "звернен", "звільнен", "трудов", "кзпп", "касу", "адмін"],
+          summaryUA: "Застосування строків звернення до суду у трудових та адміністративних спорах (ст. 233 КЗпП / КАС України) через призму доступу до суду.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-226421", urlUa: ""
+        },
+        {
+          id: "001-115871", name: "Oleksandr Volkov v. Ukraine", app: "№ 21722/11", date: "2013-01-09",
+          articles: "Art. 6 § 1, Art. 8 (звільнення, поновлення)",
+          topics: ["labor", "echr"],
+          kw: ["звільнен", "поновлен", "робот", "дисциплінар", "трудов", "судд"],
+          summaryUA: "Незаконне звільнення без належних процедурних гарантій та строків давності порушує право на справедливий суд і приватне життя.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-115871", urlUa: "https://hudoc.echr.coe.int/eng?i=001-208818"
+        },
+        {
+          id: "001-107088", name: "Rysovskyy v. Ukraine", app: "№ 29979/04", date: "2011-10-20",
+          articles: "Art. 1 of Protocol No. 1, Art. 6 § 1 (належне урядування)",
+          topics: ["land", "idp", "inheritance", "echr"],
+          kw: ["земл", "власніст", "майно", "житл", "компенсац", "спадщ", "урядуван", "орган"],
+          summaryUA: "Принцип «належного урядування»: помилки державних органів не можуть виправлятися за рахунок добросовісного власника без компенсації.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-107088", urlUa: "https://hudoc.echr.coe.int/eng?i=001-214067"
+        },
+        {
+          id: "001-183128", name: "Zelenchuk and Tsytsyura v. Ukraine", app: "№ 846/16, 1075/16", date: "2018-05-22",
+          articles: "Art. 1 of Protocol No. 1 (право власності на землю)",
+          topics: ["land"],
+          kw: ["земл", "земельн", "пай", "оренд", "власніст", "моратор"],
+          summaryUA: "Пропорційність законодавчих обмежень права власності на сільськогосподарську землю та справедливий баланс інтересів.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-183128", urlUa: "https://hudoc.echr.coe.int/eng?i=001-191244"
+        },
+        {
+          id: "001-78872", name: "Intersplav v. Ukraine", app: "№ 803/02", date: "2007-01-09",
+          articles: "Art. 1 of Protocol No. 1 (податки, ПДВ)",
+          topics: ["tax", "commercial"],
+          kw: ["податк", "пдв", "ппр", "дпс", "бізнес", "відшкодуван", "штраф"],
+          summaryUA: "Систематична безпідставна відмова податкових органів у відшкодуванні ПДВ становить непропорційне втручання у право власності.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-78872", urlUa: ""
+        },
+        {
+          id: "001-101978", name: "Kryvitska and Kryvitskyy v. Ukraine", app: "№ 30856/03", date: "2010-12-02",
+          articles: "Art. 8 (право на повагу до житла)",
+          topics: ["rent", "idp", "family"],
+          kw: ["житл", "виселен", "оренд", "квартир", "комунал", "впо", "дом"],
+          summaryUA: "Втрата житла або виселення є крайньою формою втручання у ст. 8 Конвенції — суд зобов'язаний перевіряти пропорційність такого заходу.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-101978", urlUa: "https://hudoc.echr.coe.int/eng?i=001-213652"
+        },
+        {
+          id: "001-103260", name: "Kharchenko v. Ukraine", app: "№ 40107/02", date: "2011-02-10",
+          articles: "Art. 5 §§ 1, 3, 4; Art. 6 § 1 (тримання під вартою)",
+          topics: ["criminal"],
+          kw: ["кримінал", "варт", "арешт", "затриман", "запобіжн", "кпк", "грабіж", "крадіж", "шахрай"],
+          summaryUA: "Системні порушення щодо обґрунтованості та тривалості тримання під вартою й права на ефективний судовий перегляд арешту.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-103260", urlUa: "https://hudoc.echr.coe.int/eng?i=001-204145"
+        },
+        {
+          id: "001-104613", name: "Nechiporuk and Yonkalo v. Ukraine", app: "№ 42310/04", date: "2011-04-21",
+          articles: "Art. 3, Art. 5, Art. 6 §§ 1, 3 (кримінальний процес, докази)",
+          topics: ["criminal"],
+          kw: ["кримінал", "доказ", "захист", "адвокат", "обвинувачен", "кк", "кпк", "слідств"],
+          summaryUA: "Право на правову допомогу з першого допиту, недопустимість доказів, отриманих із порушенням прав людини.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-104613", urlUa: "https://hudoc.echr.coe.int/eng?i=001-204031"
+        },
+        {
+          id: "001-95032", name: "Yuriy Nikolayevich Ivanov v. Ukraine", app: "№ 40450/04", date: "2009-10-15",
+          articles: "Art. 6 § 1, Art. 13, Art. 1 of Protocol No. 1 (виконання рішень)",
+          topics: ["pension", "idp", "consumer", "echr"],
+          kw: ["пенсі", "виплат", "невиконан", "виконавч", "борг", "держав", "компенсац"],
+          summaryUA: "Пілотне рішення ЄСПЛ: тривале невиконання остаточних судових рішень проти держави порушує ст. 6 § 1 та право власності.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-95032", urlUa: "https://hudoc.echr.coe.int/eng?i=001-204728"
+        },
+        {
+          id: "001-192193", name: "Burmych and Others v. Ukraine (Grand Chamber)", app: "№ 46852/13 et al.", date: "2017-10-12",
+          articles: "Art. 6 § 1, Art. 13, Art. 1 of Protocol No. 1 (Велика Палата)",
+          topics: ["pension", "echr"],
+          kw: ["невиконан", "рішен", "виконавч", "пенсі", "соціальн", "виплат"],
+          summaryUA: "Рішення Великої Палати ЄСПЛ щодо системної проблеми невиконання національних судових рішень в Україні.",
+          urlEn: "https://hudoc.echr.coe.int/eng?i=001-192193", urlUa: "https://hudoc.echr.coe.int/eng?i=001-192193"
+        }
+      ];
+
+      const UA_EN_LEGAL_DICT = [
+        [/позовн[а-яіїєґ]*\s+давн[а-яіїєґ]*/i, '"limitation period"', "Art. 6 § 1"],
+        [/воєнн[а-яіїєґ]*\s+стан/i, '"martial law" OR "armed conflict"', "Art. 15 / Art. 6"],
+        [/кредит|позик|іпотек|банк|прострочен/i, 'loan debt bank', "Art. 1 of Protocol No. 1"],
+        [/звільнен|поновлен[а-яіїєґ]*\s+на\s+робот|прогул/i, '"unlawful dismissal" employment', "Art. 6 § 1 / Art. 8"],
+        [/зарплат|заробітн|трудов/i, 'salary wages labour', "Art. 6 § 1"],
+        [/житл|квартир|виселен|оренд[а-яіїєґ]*\s+житл/i, 'housing eviction home', "Art. 8"],
+        [/впо|переселен|зруйнован|компенсац/i, '"displaced persons" property compensation', "Art. 1 of Protocol No. 1"],
+        [/земельн|земл[іюя]|пай|кадастр/i, '"agricultural land" property', "Art. 1 of Protocol No. 1"],
+        [/податк|пдв|ппр|дпс/i, 'tax "VAT refund" property', "Art. 1 of Protocol No. 1"],
+        [/пенсі|пфу|соціальн/i, 'pension "social benefits"', "Art. 1 of Protocol No. 1"],
+        [/алімент|дитин|розірван[а-яіїєґ]*\s+шлюб|сімейн/i, '"child custody" alimony family', "Art. 8"],
+        [/спадщ|заповіт|спадков/i, 'inheritance property', "Art. 1 of Protocol No. 1"],
+        [/дтп|авто|страхов|осцпв|шкод/i, '"traffic accident" compensation damages', "Art. 6 § 1"],
+        [/кримінал|грабіж|крадіж|шахрай|вирок|обвинувачен/i, '"criminal proceedings" fair trial', "Art. 6"],
+        [/арешт|варт[іою]|затриман|запобіжн/i, '"pre-trial detention" arrest', "Art. 5"],
+        [/доказ|обшук|допит|адвокат/i, 'evidence search legal assistance', "Art. 6 § 3 / Art. 8"],
+        [/споживач|товар|послуг|гаранті/i, 'consumer contract', "Art. 6 § 1"],
+        [/невиконан|виконавч|стягнен/i, '"non-enforcement" judgment', "Art. 6 § 1 / Art. 13"],
+        [/господарськ|поставк|підряд|банкрутств|догов/i, 'commercial contract property', "Art. 1 of Protocol No. 1"]
+      ];
+
+      function translateLegalQueryToEN(q, matchedTopics) {
+        const text = String(q || "").trim();
+        const terms = [];
+        const articles = new Set();
+        UA_EN_LEGAL_DICT.forEach(([rx, en, art]) => {
+          if (rx.test(text)) {
+            terms.push(en);
+            if (art) articles.add(art);
+          }
+        });
+        if (!terms.length) {
+          terms.push('"fair trial" OR property');
+          articles.add("Art. 6 § 1");
+        }
+        const enQuery = terms.slice(0, 3).join(" ");
+        const hudocState = JSON.stringify({
+          fulltext: [enQuery],
+          respondent: ["UKR"],
+          documentcollectionid2: ["JUDGMENTS"]
+        });
+        const hudocUrl = "https://hudoc.echr.coe.int/eng#" + encodeURIComponent(hudocState);
+
+        const qLow = text.toLowerCase();
+        const topicSet = new Set(matchedTopics || []);
+        const scored = ECHR_LANDMARK_CASES.map((c) => {
+          let s = 0;
+          c.topics.forEach((t) => { if (topicSet.has(t)) s += 5; });
+          c.kw.forEach((k) => { if (qLow.includes(k)) s += 3; });
+          return { c, s };
+        }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
+
+        const cases = (scored.length ? scored.slice(0, 3).map((x) => x.c) : ECHR_LANDMARK_CASES.slice(0, 2));
+        return {
+          enQuery,
+          articles: Array.from(articles).slice(0, 3).join(" • "),
+          hudocUrl,
+          cases
+        };
+      }
+
       const FULL_CODE_NAMES = [
         { rx: /кримінальн[а-яіїєґ]*\s+процесуальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "кпк" },
         { rx: /кримінальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "кк" },
@@ -581,6 +743,19 @@
         return m ? `${m[3]}.${m[2]}.${m[1]}` : (iso || "—");
       }
 
+      function radaArticleUrl(radaId, artNum) {
+        const cleanArt = String(artNum || "").replace(/[^0-9\-]/g, "");
+        if (!cleanArt) return `https://zakon.rada.gov.ua/laws/show/${radaId}#Text`;
+        return `https://zakon.rada.gov.ua/laws/show/${radaId}/print#:~:text=${encodeURIComponent("Стаття " + cleanArt + ".")}`;
+      }
+
+      function upgradeLawUrlToArticle(law) {
+        const mUrl = String(law.url || "").match(/^https:\/\/zakon\.rada\.gov\.ua\/laws\/show\/([^#\/]+)#Text$/);
+        const mArt = String(law.title || "").match(/ст\.\s*(\d+(?:-\d+)?)/i);
+        if (mUrl && mArt) return { ...law, url: radaArticleUrl(mUrl[1], mArt[1]) };
+        return law;
+      }
+
       function formatCitation(m) {
         return `${m.type || "Постанова"} (${m.court || "Верховний Суд"}) від ${fmtDateUA(m.date)} у справі № ${m.cause_num || "—"} (ЄДРСР № ${m.doc_id || "—"})`;
       }
@@ -651,7 +826,9 @@
         if (!bar || !info) return;
         const hasCode = Boolean((state.caseCode || "").trim());
         bar.classList.toggle("filled", hasCode);
+        const clearBarBtn = document.getElementById("btnBarClearPassport");
         if (copyBtn) copyBtn.style.display = hasCode ? "inline-flex" : "none";
+        if (clearBarBtn) clearBarBtn.style.display = hasCode ? "inline-flex" : "none";
         if (hasCode) {
           const dateBadge = state.caseDecisionDate ? `<span class="pill green">Рішення ВС: ${esc(fmtDateUA(state.caseDecisionDate))}</span>` : "";
           info.innerHTML = `<span>🔐 <strong>Активний кейс:</strong></span><span class="passport-code-badge">${esc(state.caseCode)}</span><span>${esc(state.caseBranch)}</span>${dateBadge}`;
@@ -763,7 +940,7 @@
           if (cm) {
             branch = cm.branch; justice = cm.justice;
             labels.push(`ст. ${parsedArt.art} ${cm.name}`);
-            const artUrl = `https://zakon.rada.gov.ua/laws/show/${cm.rada}#Text`;
+            const artUrl = radaArticleUrl(cm.rada, parsedArt.art);
             lawsMap.set(artUrl, { title: `${cm.name} (ст. ${parsedArt.art}) — офіційний текст`, url: artUrl });
           } else { labels.push(`ст. ${parsedArt.art}`); }
         }
@@ -774,7 +951,7 @@
           if (!justice && rule.justice) justice = rule.justice;
           if (rule.flagMartial) flagMartial = true;
           if (rule.flagEchr) flagEchr = true;
-          rule.laws.forEach((l) => { if (!lawsMap.has(l.url)) lawsMap.set(l.url, l); });
+          rule.laws.forEach((l) => { const up = upgradeLawUrlToArticle(l); if (!lawsMap.has(up.url)) lawsMap.set(up.url, up); });
           if (rule.tip) tips.push(rule.tip);
           (rule.stems || []).forEach((st) => stemSet.add(st));
         });
@@ -800,7 +977,7 @@
           `3. Вкажи ризики, можливі колізії та дату редакції норм, яку слід перевірити на zakon.rada.gov.ua.`
         ].filter(Boolean).join("\n");
 
-        return { q, parsedArt, labels, keywords, stems, branch, justice, docType, flagMartial, flagEchr, laws, tips, safePrompt };
+        return { q, parsedArt, labels, keywords, stems, branch, justice, docType, flagMartial, flagEchr, laws, tips, safePrompt, echr: translateLegalQueryToEN(q, matchedRules.map((r) => r.id)) };
       }
 
       function runScFilter(q, jFilter, tFilter) {
@@ -889,7 +1066,7 @@
           arts.forEach((art) => {
             const id = `${cm.rada}:${art}`;
             if (!found.has(id)) {
-              found.set(id, { title: `ст. ${art} ${cm.name}`, url: `https://zakon.rada.gov.ua/laws/show/${cm.rada}#Text`, warn: getNormWarning(codeKey, art), kind: "Кодекс" });
+              found.set(id, { title: `ст. ${art} ${cm.name}`, url: radaArticleUrl(cm.rada, art), warn: getNormWarning(codeKey, art), kind: "Кодекс" });
             }
           });
         }
@@ -1171,8 +1348,32 @@
               </div>
             </div>
 
+            <div class="route-step" style="margin-top:10px; border-left: 3px solid var(--gold);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h5 style="margin:0;">3. Практика ЄСПЛ (автопереклад UA → EN + HUDOC)</h5>
+                <span class="pill">${esc(res.echr.articles)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--text-muted); margin:6px 0;">
+                Англомовний запит для HUDOC (Ukraine): <code>${esc(res.echr.enQuery)}</code>
+                <a class="btn sm" style="margin-left:6px;" href="${esc(res.echr.hudocUrl)}" target="_blank" rel="noopener noreferrer">Пошук у HUDOC (EN) ↗</a>
+              </div>
+              <div style="display:grid; gap:6px; margin-top:6px;">
+                ${res.echr.cases.map((ec, i) => `
+                  <div class="mini-case">
+                    <div><strong>${esc(ec.name)}</strong> <span style="color:var(--text-soft);">(${esc(ec.app)}, ${esc(fmtDateUA(ec.date))})</span> • <span style="color:var(--blue);">${esc(ec.articles)}</span></div>
+                    <div style="color:var(--text-muted); margin:2px 0;">${esc(ec.summaryUA)}</div>
+                    <div class="btn-row no-print" style="margin-top:4px;">
+                      <a class="btn sm" href="${esc(ec.urlEn)}" target="_blank" rel="noopener noreferrer">HUDOC (EN) ↗</a>
+                      ${ec.urlUa ? `<a class="btn sm" href="${esc(ec.urlUa)}" target="_blank" rel="noopener noreferrer">Переклад UA ↗</a>` : ""}
+                      <button class="btn sm" data-echradd="${i}" type="button">+ У трекер</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
             <div class="route-step" style="margin-top:10px;">
-              <h5>3. Безпечний промпт для ШІ (ChatGPT / Gemini) + подальший антифейк-аудит</h5>
+              <h5>4. Безпечний промпт для ШІ (ChatGPT / Gemini) + подальший антифейк-аудит</h5>
               <div style="font-size:12px; color:var(--text-muted);">Скопіюйте цей промпт у ШІ, а отриману відповідь вставте на 2-й вкладці в блок аудиту тексту:</div>
               <pre class="prompt-pre">${esc(res.safePrompt)}</pre>
               <div class="btn-row no-print" style="margin-top:8px;">
@@ -1187,6 +1388,24 @@
         box.querySelectorAll("button[data-topcite]").forEach((b) => b.addEventListener("click", () => copyCitation(top3[Number(b.dataset.topcite)])));
         box.querySelectorAll("button[data-toppass]").forEach((b) => b.addEventListener("click", () => encryptCaseToPassport(top3[Number(b.dataset.toppass)], b)));
         box.querySelectorAll("button[data-topadd]").forEach((b) => b.addEventListener("click", () => addRecordToTracker(top3[Number(b.dataset.topadd)], "Маршрут ВС", b)));
+        box.querySelectorAll("button[data-echradd]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const ec = res.echr.cases[Number(b.dataset.echradd)];
+            if (!ec) return;
+            const title = `ЄСПЛ: ${ec.name} (${ec.app}, ${fmtDateUA(ec.date)})`;
+            if (state.sources.some((s) => s.title === title)) {
+              toast("Це рішення ЄСПЛ вже у протоколі");
+              b.textContent = "✓ У трекері"; b.className = "btn sm added";
+              return;
+            }
+            state.sources.push({ title, level: "1", checkedAt: new Date().toISOString().slice(0, 10), url: ec.urlEn, note: `${ec.articles} — ${ec.summaryUA}` });
+            state.flags.echr = true;
+            document.getElementById("flagEchr").checked = true;
+            save(); renderTracker();
+            b.textContent = "✓ У трекері"; b.className = "btn sm added";
+            toast("Рішення ЄСПЛ додано до протоколу");
+          });
+        });
         document.getElementById("btnOpenRouteSC").addEventListener("click", () => {
           document.getElementById("justiceFilter").value = ""; document.getElementById("typeFilter").value = "";
           autoSetJustice = false; autoSetType = false; searchLimit = 20;
@@ -1238,7 +1457,7 @@
         let bannerHtml = "";
         if (mode === "article" && parsedArt) {
           const codeTitle = codeMeta ? `ст. ${parsedArt.art} ${codeMeta.name}` : `ст. ${parsedArt.art}`;
-          const radaLink = codeMeta ? `https://zakon.rada.gov.ua/laws/show/${codeMeta.rada}#Text` : `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua ст. " + parsedArt.art)}`;
+          const radaLink = codeMeta ? radaArticleUrl(codeMeta.rada, parsedArt.art) : `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua ст. " + parsedArt.art)}`;
           const edrsrArtLink = `https://www.google.com/search?q=${encodeURIComponent('site:reyestr.court.gov.ua "ст. ' + parsedArt.art + (codeMeta ? " " + codeMeta.name.split(" ")[0] : "") + '"')}`;
           bannerHtml = `<div class="res-box res-info"><strong>Фільтр за статтею (${esc(codeTitle)}):</strong> пошук по категоріях спорів (без збігів у номерах справ та ID).<div class="btn-row" style="margin-top:6px;"><a class="btn sm" href="${radaLink}" target="_blank" rel="noopener noreferrer">Відкрити ${esc(codeTitle)} на Раді ↗</a><a class="btn sm" href="${edrsrArtLink}" target="_blank" rel="noopener noreferrer">Усі суди ЄДРСР ↗</a></div></div>`;
         } else if (mode === "smart" && smart) {
@@ -1451,7 +1670,13 @@
       document.getElementById("btnQuickRada").addEventListener("click", () => { markStage("laws"); window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua " + qVal())}` : "https://zakon.rada.gov.ua/", "_blank"); });
       document.getElementById("btnQuickSupreme").addEventListener("click", () => window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:supreme.court.gov.ua " + qVal())}` : "https://supreme.court.gov.ua/", "_blank"));
       document.getElementById("btnQuickEdrsr").addEventListener("click", () => window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:reyestr.court.gov.ua " + qVal())}` : "https://reyestr.court.gov.ua/", "_blank"));
-      document.getElementById("btnQuickHudoc").addEventListener("click", () => window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:hudoc.echr.coe.int Ukraine " + qVal())}` : "https://hudoc.echr.coe.int/", "_blank"));
+      document.getElementById("btnQuickHudoc").addEventListener("click", () => {
+        const q = qVal();
+        if (!q) { window.open("https://hudoc.echr.coe.int/eng", "_blank", "noopener"); return; }
+        const tr = translateLegalQueryToEN(q, []);
+        toast(`HUDOC (EN): ${tr.enQuery}`);
+        window.open(tr.hudocUrl, "_blank", "noopener");
+      });
 
       document.getElementById("btnSearchSC").addEventListener("click", () => renderSearch(false));
       document.getElementById("btnResetSearch").addEventListener("click", () => {
@@ -1537,14 +1762,16 @@
         save(); renderPassportSummary(true); syncPassportButtons(); toast("Приклад кейсу завантажено");
       });
 
-      document.getElementById("btnResetPassport").addEventListener("click", () => {
+      function resetPassport() {
         state.caseCode = ""; state.caseDate = ""; state.caseDisputeDate = "";
         state.caseDecisionDate = ""; state.passportDocId = "";
         state.flags = { ai: false, martial: false, echr: false };
         ["caseCode", "caseDate", "caseDisputeDate", "caseDecisionDate"].forEach((id) => { document.getElementById(id).value = ""; });
         ["flagAI", "flagMartial", "flagEchr"].forEach((id) => { document.getElementById(id).checked = false; });
-        save(); renderPassportSummary(); syncPassportButtons(); toast("Паспорт кейсу очищено");
-      });
+        save(); renderPassportSummary(); syncPassportButtons(); toast("Активний кейс скинуто");
+      }
+      document.getElementById("btnResetPassport").addEventListener("click", resetPassport);
+      document.getElementById("btnBarClearPassport").addEventListener("click", resetPassport);
 
       document.getElementById("btnBarCopyCode").addEventListener("click", () => {
         if (!state.caseCode) return;
