@@ -3,98 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Цифровий маршрут правового пошуку та верифікації — ІПП № 20 (v2.5)</title>
+  <title>Цифровий маршрут правового пошуку та верифікації — ІПП № 20 (v2.6)</title>
   <style>
     :root {
-      --navy: #0f2544; --blue: #1d4ed8; --blue-soft: #eff6ff;
-      --green: #15803d; --green-soft: #f0fdf4;
+      --navy: #0c1f3d; --navy-2: #16325c; --gold: #f59e0b;
+      --blue: #1d4ed8; --blue-soft: #eff6ff; --blue-border: #bfdbfe;
+      --green: #15803d; --green-soft: #f0fdf4; --green-border: #bbf7d0;
       --red: #dc2626; --red-soft: #fef2f2;
       --amber: #b45309; --amber-soft: #fef3c7;
       --purple: #6d28d9; --purple-soft: #f5f3ff;
-      --slate-900: #0f172a; --slate-700: #334155; --slate-500: #64748b;
-      --slate-200: #e2e8f0; --bg: #f8fafc; --white: #ffffff;
+      --text: #0f172a; --text-muted: #475569; --text-soft: #64748b;
+      --border: #e2e8f0; --bg: #f1f5f9; --card: #ffffff; --surface: #f8fafc;
+      --input-bg: #ffffff; --input-border: #cbd5e1;
+    }
+    body.dark {
+      --text: #f1f5f9; --text-muted: #cbd5e1; --text-soft: #94a3b8;
+      --border: #293548; --bg: #0b1120; --card: #111827; --surface: #1e293b;
+      --input-bg: #0f172a; --input-border: #334155;
+      --blue-soft: #172554; --blue-border: #1e40af;
+      --green-soft: #052e16; --green-border: #166534;
+      --red-soft: #450a0a; --amber-soft: #451a03; --purple-soft: #2e1065;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--slate-900); line-height: 1.5; }
-    header { background: var(--navy); color: var(--white); padding: 16px 16px 0; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.15s, color 0.15s; }
+    header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 16px 16px 0; border-bottom: 3px solid var(--gold); }
     .head-wrap { max-width: 1080px; margin: 0 auto; }
     .head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; }
-    h1 { margin: 0; font-size: 20px; line-height: 1.25; }
-    .subtitle { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.45); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    h1 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
     .status-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #fff; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .tab-btn { background: transparent; border: none; color: #cbd5e1; padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
-    .tab-btn.active { color: #fff; border-bottom-color: #f59e0b; background: rgba(255,255,255,0.08); border-radius: 8px 8px 0 0; }
-    main { max-width: 1080px; margin: 16px auto 40px; padding: 0 12px; }
+    .badge { font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #fff; display: inline-flex; align-items: center; gap: 5px; }
+    .badge.verified { background: #15803d; }
+    .badge.theme-btn { cursor: pointer; border: 1px solid rgba(255,255,255,0.22); }
+    .badge.theme-btn:hover { background: rgba(255,255,255,0.24); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 0; }
+    .tab-btn { background: transparent; border: none; color: #cbd5e1; padding: 10px 15px; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px 8px 0 0; }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .tab-btn.active { color: #fff; border-bottom-color: var(--gold); background: rgba(255,255,255,0.12); }
+    main { max-width: 1080px; margin: 16px auto 44px; padding: 0 12px; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .card { background: var(--white); border: 1px solid var(--slate-200); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-weight: 700; font-size: 15px; color: var(--navy); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-weight: 700; font-size: 15px; color: var(--text); }
+    /* Автоматичний 5-кроковий степпер маршруту */
+    .stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .stepper { grid-template-columns: repeat(2, 1fr); } }
+    .st-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; transition: all 0.2s; }
+    .st-box.done { background: var(--green-soft); border-color: var(--green-border); }
+    .st-num { width: 24px; height: 24px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .st-box.done .st-num { background: var(--green); border-color: var(--green); color: #fff; }
+    .st-title { font-weight: 700; color: var(--text); line-height: 1.2; }
+    .st-sub { font-size: 11px; color: var(--text-soft); }
+    /* Міні-дашборд бази ВС */
+    .kpi-strip { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; margin-bottom: 8px; }
+    .dist-bar { display: flex; height: 9px; border-radius: 999px; overflow: hidden; background: var(--surface); }
+    .dist-seg { height: 100%; transition: width 0.3s; }
+    .dist-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 7px; font-size: 11px; color: var(--text-muted); }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; margin-right: 4px; }
+    /* Details / Accordion */
     details.card { padding: 0; overflow: hidden; }
-    details.card > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 15px; color: var(--navy); background: #fff; user-select: none; }
+    details.card > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 15px; color: var(--text); background: var(--card); user-select: none; }
     details.card > summary::-webkit-details-marker { display: none; }
     details.card > summary::before { content: "▸"; display: inline-block; margin-right: 6px; transition: transform 0.15s ease; color: var(--blue); }
     details.card[open] > summary::before { transform: rotate(90deg); }
-    details.card[open] > summary { border-bottom: 1px solid var(--slate-200); background: #fafcff; }
+    details.card[open] > summary { border-bottom: 1px solid var(--border); background: var(--surface); }
     .details-body { padding: 14px 16px; }
-    .prog-bar { width: 120px; height: 7px; background: var(--slate-200); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 8px; }
-    .prog-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.2s ease; }
     .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); }
+    body.dark .pill { color: #93c5fd; }
     .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    body.dark .pill.amber { color: #fcd34d; }
     .pill.green { background: var(--green-soft); color: var(--green); }
+    body.dark .pill.green { color: #86efac; }
+    .pill.red { background: var(--red-soft); color: var(--red); }
+    body.dark .pill.red { color: #fca5a5; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    label { font-size: 12px; font-weight: 600; color: var(--slate-700); }
-    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+    label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--input-border); border-radius: 8px; font-size: 14px; font-family: inherit; background: var(--input-bg); color: var(--text); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,0.16); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .btn { padding: 8px 13px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: var(--slate-900); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
-    .btn:hover { background: #f1f5f9; }
+    .btn { padding: 8px 13px; border-radius: 8px; border: 1px solid var(--input-border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .btn:hover { background: var(--surface); }
     .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
     .btn.primary:hover { background: #1e40af; }
     .btn.success { background: var(--green); border-color: var(--green); color: #fff; }
     .btn.success:hover { background: #166534; }
     .btn.danger { background: var(--red); border-color: var(--red); color: #fff; }
     .btn.sm { padding: 5px 10px; font-size: 12px; }
-    .btn.added { background: var(--green-soft); border-color: #86efac; color: var(--green); }
+    .btn.added { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    body.dark .btn.added { color: #86efac; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; text-align: left; }
-    .chip:hover { background: #dbeafe; }
+    .chip { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; text-align: left; }
+    body.dark .chip { color: #93c5fd; }
+    .chip:hover { filter: brightness(0.95); }
     .chip.q-demo { background: var(--purple-soft); color: var(--purple); border-color: #ddd6fe; }
-    .chip.q-demo:hover { background: #ede9fe; }
-    .res-box { border: 1px solid var(--slate-200); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; background: #fff; }
+    body.dark .chip.q-demo { color: #d8b4fe; border-color: #6d28d9; }
+    .res-box { border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; background: var(--card); }
     .res-ok { background: var(--green-soft); border-left: 4px solid var(--green); }
     .res-warn { background: var(--red-soft); border-left: 4px solid var(--red); }
     .res-info { background: var(--blue-soft); border-left: 4px solid var(--blue); }
-    .route-card { margin-top: 12px; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; background: #f8fbff; }
+    .route-card { margin-top: 12px; border: 1px solid var(--blue-border); border-radius: 10px; padding: 14px; background: var(--surface); }
     .route-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
-    .route-step { background: #fff; border: 1px solid var(--slate-200); border-radius: 8px; padding: 10px 12px; }
-    .route-step h5 { margin: 0 0 6px; font-size: 13px; color: var(--navy); }
+    .route-step { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .route-step h5 { margin: 0 0 6px; font-size: 13px; color: var(--text); }
     .prompt-pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 12px; white-space: pre-wrap; margin: 8px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .mini-case { border: 1px solid var(--slate-200); border-radius: 8px; padding: 8px 10px; margin-top: 6px; background: #f8fafc; font-size: 12px; }
+    .mini-case { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; background: var(--surface); font-size: 12px; }
     .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
-    .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #1e293b; }
-    .tag.just { background: #e0e7ff; color: #3730a3; }
-    .tag.cat { background: var(--amber-soft); color: #92400e; }
-    .tag.doc { background: #dcfce7; color: #166534; }
+    .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .tag.just { background: #e0e7ff; color: #3730a3; border-color: transparent; }
+    .tag.cat { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+    body.dark .tag.cat { color: #fcd34d; }
+    .tag.doc { background: var(--green-soft); color: var(--green); border-color: transparent; }
+    body.dark .tag.doc { color: #86efac; }
     mark { background: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 3px; }
-    .step-item { border: 1px solid var(--slate-200); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
-    .step-item h4 { margin: 0 0 6px; font-size: 14px; color: var(--navy); }
-    .check-row { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; font-size: 13px; cursor: pointer; }
-    .check-row input { width: auto; margin-top: 3px; }
+    /* Світлофор ризиків (4 пункти) */
+    .risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+    .risk-item { display: flex; gap: 9px; align-items: flex-start; border: 1px solid var(--border); border-radius: 10px; padding: 10px 11px; background: var(--surface); cursor: pointer; font-size: 13px; transition: border-color 0.15s, background 0.15s; }
+    .risk-item.checked { background: var(--green-soft); border-color: var(--green-border); }
+    .risk-item input { width: auto; margin-top: 3px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border-bottom: 1px solid var(--slate-200); padding: 8px 6px; text-align: left; vertical-align: top; }
-    th { background: #f1f5f9; color: var(--slate-700); font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); color: var(--text-muted); font-size: 12px; }
+    a { color: var(--blue); }
+    body.dark a { color: #93c5fd; }
     .toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
-    .toggle-box { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--slate-200); border-radius: 8px; padding: 9px; font-size: 13px; cursor: pointer; }
+    .toggle-box { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--border); border-radius: 8px; padding: 9px; font-size: 13px; cursor: pointer; background: var(--surface); }
     .toggle-box input { width: auto; margin-top: 3px; }
-    .toast { position: fixed; bottom: 16px; right: 16px; background: var(--navy); color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(15,23,42,0.2); }
+    .toast { position: fixed; bottom: 16px; right: 16px; background: var(--navy); color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(15,23,42,0.25); }
+
+    /* Окремий чистий бланк Протоколу верифікації виключно для друку / PDF */
+    #printProtocolSheet { display: none; }
     @media print {
-      header, .no-print { display: none !important; }
-      .panel { display: block !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      body, body.dark { background: #fff !important; color: #000 !important; margin: 0; font-size: 11pt; }
+      header, main, .toast, .no-print { display: none !important; }
+      #printProtocolSheet { display: block !important; padding: 0; color: #000; }
+      .p-head { border-bottom: 2px solid #0f2544; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; }
+      .p-title { font-size: 15pt; font-weight: 700; color: #0f2544; margin: 0; }
+      .p-meta { font-size: 9pt; color: #475569; }
+      .p-sec { margin-bottom: 12px; page-break-inside: avoid; }
+      .p-sec h3 { font-size: 11pt; color: #0f2544; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px; }
+      .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 10pt; }
+      .p-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+      .p-table th, .p-table td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; color: #000; }
+      .p-table th { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .p-foot { margin-top: 16px; padding-top: 8px; border-top: 1px solid #cbd5e1; font-size: 8.5pt; color: #475569; display: flex; justify-content: space-between; }
     }
   </style>
 </head>
@@ -102,24 +157,47 @@
   <header>
     <div class="head-wrap">
       <div class="head-top">
-        <div>
-          <h1>Цифровий маршрут правового пошуку та верифікації</h1>
-          <div class="subtitle">ІПП № 20 (v2.5) • Спеціальність D8 «Право» • Кафедра ІТ та кібербезпеки НАВС</div>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 7a3 3 0 0 0 6 0l-3-7z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>
+          </div>
+          <div>
+            <h1>Цифровий маршрут правового пошуку та верифікації</h1>
+            <div class="subtitle">ІПП № 20 (v2.6) • Спеціальність D8 «Право» • Кафедра ІТ та кібербезпеки НАВС</div>
+          </div>
         </div>
         <div class="status-bar">
-          <span class="badge" id="progressText">0 / 14 пунктів (0%)</span>
-          <span class="badge" id="statusBadge">Чернетка</span>
+          <span class="badge" id="statusBadge">Чернетка (0 / 4)</span>
+          <button class="badge theme-btn" id="btnTheme" type="button" title="Перемкнути тему">🌙 Темна</button>
         </div>
       </div>
       <nav class="tabs">
-        <button class="tab-btn active" data-tab="route">1. Питання і маршрут</button>
-        <button class="tab-btn" data-tab="tracker">2. База ВС, ШІ-аудит і трекер (<span id="trackerCount">0</span>)</button>
-        <button class="tab-btn" data-tab="guide">3. Покрокова інструкція</button>
+        <button class="tab-btn active" data-tab="route">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          1. Питання і маршрут
+        </button>
+        <button class="tab-btn" data-tab="tracker">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          2. База ВС, аудит і протокол (<span id="trackerCount">0</span>)
+        </button>
+        <button class="tab-btn" data-tab="guide">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          3. Інструкція
+        </button>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- АВТОМАТИЧНА 5-КРОКОВА ЛІНІЯ МАРШРУТУ -->
+    <div class="stepper" id="autoStepper">
+      <div class="st-box" id="st1"><div class="st-num">1</div><div><div class="st-title">Питання</div><div class="st-sub">Маршрут</div></div></div>
+      <div class="st-box" id="st2"><div class="st-num">2</div><div><div class="st-title">Закони ВРУ</div><div class="st-sub">Норми НПА</div></div></div>
+      <div class="st-box" id="st3"><div class="st-num">3</div><div><div class="st-title">База ВС</div><div class="st-sub">Постанови</div></div></div>
+      <div class="st-box" id="st4"><div class="st-num">4</div><div><div class="st-title">Аудит тексту</div><div class="st-sub">ШІ / ЄДРСР</div></div></div>
+      <div class="st-box" id="st5"><div class="st-num">5</div><div><div class="st-title">Протокол</div><div class="st-sub">PDF-звіт</div></div></div>
+    </div>
+
     <section class="panel active" id="panel-route">
       <div class="card" style="border-left: 4px solid var(--blue);">
         <div class="card-head">
@@ -147,9 +225,9 @@
         <div id="routeResult"></div>
       </div>
 
-      <details class="card" id="passportDetails" open>
+      <details class="card" id="passportDetails">
         <summary>
-          <span>Паспорт кейсу (анонімізований)</span>
+          <span>Паспорт кейсу (анонімізований, без ПІБ)</span>
           <span class="pill" id="passportSummaryPill">Не заповнено</span>
         </summary>
         <div class="details-body">
@@ -157,7 +235,7 @@
             <button class="btn sm" id="btnLoadDemo" type="button">Завантажити приклад кейсу</button>
           </div>
           <div class="grid">
-            <div class="field"><label for="caseCode">Умовний код кейсу (без ПІБ)</label><input id="caseCode" placeholder="CASE-2026-01" /></div>
+            <div class="field"><label for="caseCode">Умовний код кейсу (без ПІБ)</label><input id="caseCode" placeholder="Напр.: CREDIT-2026-01" /></div>
             <div class="field">
               <label for="caseBranch">Галузь права</label>
               <select id="caseBranch">
@@ -173,35 +251,36 @@
             <div class="field"><label for="caseDisputeDate">Дата порушення / звернення</label><input id="caseDisputeDate" type="date" /></div>
           </div>
           <div class="toggles" style="margin-top:10px;">
-            <label class="toggle-box"><input type="checkbox" id="flagAI" /><span><strong>Залучався ШІ</strong> — обов'язково проженіть текст через ШІ-аудит на 2-й вкладці</span></label>
-            <label class="toggle-box"><input type="checkbox" id="flagMartial" /><span><strong>Воєнний стан</strong> — перевірте спецстроки та Закон № 389-VIII / № 4434-IX</span></label>
-            <label class="toggle-box"><input type="checkbox" id="flagEchr" /><span><strong>ЄСПЛ / право ЄС</strong> — перевірте HUDOC та Угоду про асоціацію</span></label>
+            <label class="toggle-box"><input type="checkbox" id="flagAI" /><span><strong>Залучався ШІ</strong> — проженіть текст через аудит на 2-й вкладці</span></label>
+            <label class="toggle-box"><input type="checkbox" id="flagMartial" /><span><strong>Воєнний стан</strong> — перевірте Закон № 389-VIII / № 4434-IX</span></label>
+            <label class="toggle-box"><input type="checkbox" id="flagEchr" /><span><strong>ЄСПЛ / право ЄС</strong> — звірте HUDOC та EUR-Lex</span></label>
           </div>
         </div>
       </details>
 
-      <details class="card" id="checklistDetails">
-        <summary>
-          <span>Контрольний маршрут верифікації (7 кроків)</span>
-          <span>
-            <span class="pill" id="checklistPill">0 / 14</span>
-            <span class="prog-bar"><span class="prog-fill" id="progFill"></span></span>
-          </span>
-        </summary>
-        <div class="details-body">
-          <div class="btn-row no-print" style="margin-top:0; margin-bottom:10px;">
-            <button class="btn sm" id="btnResetChecks" type="button">Скинути позначки</button>
-          </div>
-          <div id="stepsContainer"></div>
+      <div class="card" id="riskLightCard">
+        <div class="card-head">
+          <span>Світлофор ризиків перед видачею відповіді (4 контрольні точки)</span>
+          <span class="pill red" id="riskPill">0 / 4 — є неперевірені ризики</span>
         </div>
-      </details>
+        <div class="risk-grid" id="riskContainer"></div>
+      </div>
     </section>
 
     <section class="panel" id="panel-tracker">
+      <!-- ЖИВИЙ МІНІ-ДАШБОРД БАЗИ ВС -->
+      <div class="kpi-strip" id="kpiStrip">
+        <div class="kpi-top">
+          <strong>Аналітика локальної бази Верховного Суду (ДСАУ)</strong>
+          <span class="pill" id="indexBadge">Завантаження бази...</span>
+        </div>
+        <div class="dist-bar" id="distBar"></div>
+        <div class="dist-legend" id="distLegend"></div>
+      </div>
+
       <div class="card">
         <div class="card-head">
           <span>Розумний пошук постанов та ухвал Верховного Суду</span>
-          <span class="pill" id="indexBadge">База індексу: завантаження...</span>
         </div>
         <div class="field" style="margin-bottom:10px;">
           <label for="edrsrQuery">Введіть відкрите юридичне питання, статтю кодексу (ККУ 186, ЦКУ 625), номер справи або тему:</label>
@@ -248,7 +327,7 @@
         <div id="searchResults" style="margin-top:10px;"></div>
       </div>
 
-      <div class="card" style="border-left: 4px solid var(--amber);">
+      <div class="card" style="border-left: 4px solid var(--gold);">
         <div class="card-head">
           <span>Аудит тексту: постанова ЄДРСР або відповідь ШІ (справи + автовитяг статей НПА)</span>
           <span class="pill amber">Антифейк + парсер НПА</span>
@@ -268,10 +347,10 @@
 
       <div class="card">
         <div class="card-head">
-          <span>Протокол верифікації (перевірені джерела)</span>
+          <span>Протокол верифікації (чистий 1-сторінковий звіт для PDF / друку)</span>
           <div class="btn-row no-print" style="margin-top:0;">
             <button class="btn sm" id="btnCopyReport" type="button">Копіювати звіт</button>
-            <button class="btn sm primary" id="btnPrint" type="button">Друк / PDF</button>
+            <button class="btn sm primary" id="btnPrint" type="button">Друк / PDF (чистий бланк)</button>
             <button class="btn sm" id="btnExportJson" type="button">Експорт JSON</button>
             <button class="btn sm danger" id="btnClearTracker" type="button">Очистити</button>
           </div>
@@ -282,7 +361,7 @@
             <tbody id="trackerBody"></tbody>
           </table>
         </div>
-        <details class="no-print" style="margin-top:12px; border-top:1px solid var(--slate-200); padding-top:10px;">
+        <details class="no-print" style="margin-top:12px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-size:13px; font-weight:600; color:var(--blue); user-select:none;">+ Додати власне джерело вручну (Постанова КМУ, роз'яснення, ЄСПЛ, стаття)</summary>
           <form id="addSourceForm" class="grid" style="margin-top:10px;">
             <div class="field"><label for="srcTitle">Закон / акт / джерело *</label><input id="srcTitle" required placeholder="Напр.: Постанова КМУ № 835 або рішення ЄСПЛ" /></div>
@@ -306,27 +385,26 @@
     <section class="panel" id="panel-guide">
       <div class="card">
         <div class="card-head"><span>Як користуватися навігатором за 3 хвилини</span></div>
-        <p><strong>➔ Крок 1.</strong> На 1-й вкладці введіть <strong>відкрите юридичне питання повним реченням</strong> (або клікніть на один із 4 готових прикладів) і натисніть <strong>«Побудувати маршрут перевірки →»</strong>. Програма підбере закони на <code>zakon.rada.gov.ua</code>, одразу покаже Топ-3 постанови Верховного Суду та згенерує безпечний промпт для ШІ з урахуванням дат із Паспорта кейсу.</p>
-        <p><strong>➔ Крок 2.</strong> На 2-й вкладці можна шукати за відкритими питаннями, статтями 12 кодексів або номерами справ, фільтрувати за судочинством і формою рішення (Постанова / Ухвала), копіювати готову юридичну цитату в один клік та гортати результати кнопкою «Показати ще 20».</p>
-        <p><strong>➔ Крок 3.</strong> Якщо користувалися ChatGPT/Gemini — вставте відповідь у блок <strong>«Автоматична перевірка тексту від ШІ на галюцинації»</strong>. Зеленим підсвітить реальні справи, червоним — ті, що потребують перевірки.</p>
-        <p><strong>➔ Крок 4.</strong> Додайте перевірені закони й постанови в трекер (дублікати блокуються автоматично) та натисніть <strong>«Копіювати звіт»</strong> або <strong>«Друк / PDF»</strong>.</p>
+        <p><strong>➔ Етап 1 (Питання і маршрут).</strong> Введіть відкрите юридичне питання (або клікніть один із 4 прикладів) — програма визначить галузь, підбере закони на <code>zakon.rada.gov.ua</code>, покаже Топ-3 постанови ВС і згенерує безпечний промпт для ШІ.</p>
+        <p><strong>➔ Етап 2 (База ВС та аудит тексту).</strong> Шукайте постанови й ухвали за відкритим питанням, статтею 12 кодексів чи номером справи. Вставляйте текст постанови з ЄДРСР або відповідь ШІ в аудит — навігатор сам перевірить справи й витягне всі згадані статті НПА.</p>
+        <p><strong>➔ Етап 3 (Світлофор ризиків і чистий PDF-протокол).</strong> Верхня 5-крокова шкала заповнюється автоматично. Відмітьте 4 контрольні точки «Світлофора ризиків» і натисніть <strong>«Друк / PDF (чистий бланк)»</strong> — у звіт потраплять <em>лише</em> анонімізований паспорт кейсу, пройдені етапи перевірки та відібрані джерела (без зайвих результатів пошуку).</p>
       </div>
     </section>
   </main>
+
+  <!-- СПЕЦІАЛЬНИЙ ЧИСТИЙ БЛАНК ПРОТОКОЛУ ДЛЯ ДРУКУ / PDF -->
+  <section id="printProtocolSheet"></section>
 
   <div class="toast" id="toast"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = "ipp20_navigator_v2";
-      const STEPS = [
-        { title: "1. Кваліфікація питання та ключові факти", items: ["Анонімізовано персональні дані клієнта (Закон № 2297-VI)", "Зафіксовано дату виникнення правовідносин і дату порушення права"] },
-        { title: "2. Первинна перевірка і фільтр ШІ", items: ["Усі номери справ із ШІ прогнано через ШІ-аудит або ЄДРСР", "Відкинуто вторинні сайти без посилання на першоджерело"] },
-        { title: "3. Чинна норма права (zakon.rada.gov.ua)", items: ["Перевірено редакцію кодексу/закону саме на дату правовідносин", "Перевірено підзаконні акти та норми воєнного стану (за потреби)"] },
-        { title: "4. Судова практика Верховного Суду (ЄДРСР)", items: ["Перевірено актуальні постанови ВС та ВП ВС за подібних обставин", "Текст рішення прочитано в ЄДРСР, а не лише за заголовком"] },
-        { title: "5. Міжнародні стандарти (за наявності елемента)", items: ["Звірено релевантну практику ЄСПЛ (HUDOC) або акти ЄС"] },
-        { title: "6. Перевірка колізій та ризиків", items: ["Виявлено можливі розбіжності у практиці та альтернативні тлумачення", "Зафіксовано межі відповідальності та потребу ескалації керівнику"] },
-        { title: "7. Протокол верифікації", items: ["Усі ключові норми й рішення додано в трекер із посиланнями", "Сформовано підсумковий звіт (PDF / копіювання / JSON)"] }
+      const STORAGE_KEY = "ipp20_navigator_v26";
+      const RISK_CHECKS = [
+        { id: "r_edition", title: "Редакція закону чинна на дату спору", desc: "Перевірено на zakon.rada.gov.ua (включно зі змінами воєнного стану)" },
+        { id: "r_fulltext", title: "Постанову ВС прочитано в ЄДРСР", desc: "Звірено зміст рішення, а не лише назву категорії спору" },
+        { id: "r_ai", title: "Перевірено номери справ із ШІ", desc: "Усі згадки справ пройшли антифейк-аудит (або ШІ не залучався)" },
+        { id: "r_anon", title: "Персональні дані анонімізовано", desc: "У кейсі та звіті відсутні ПІБ клієнта (Закон № 2297-VI)" }
       ];
 
       const CODES = {
@@ -368,163 +446,52 @@
       };
 
       const TOPIC_RULES = [
-        {
-          id: "limitation",
-          rx: /позовн[а-яіїєґa-z]*\s+давн|строк[а-яіїєґa-z]*\s+давн|4434-ix/i,
-          label: "Позовна давність", branch: "Цивільне / договірне право", justice: "цивільн",
-          stems: ["позовн", "давн"],
-          laws: [
-            { title: "ЦК України (ст. 257, 261, Прикінцеві положення)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" },
-            { title: "Закон № 4434-IX від 14.05.2025 (поновлення позовної давності з 04.09.2025)", url: "https://zakon.rada.gov.ua/laws/show/4434-20#Text" }
-          ],
-          tip: "Перевірте дату виникнення права на позов та вплив Закону № 4434-IX (поновлення перебігу позовної давності з 04.09.2025)."
-        },
-        {
-          id: "credit",
-          rx: /кредит|позик|іпотек|банк[а-яіїєґa-z]*|простроч|інфляційн|3%\s*річн/i,
-          label: "Кредитні / боргові спори", branch: "Цивільне / договірне право", justice: "цивільн",
-          stems: ["кредит", "позик", "іпотек", "банк"],
-          laws: [
-            { title: "ЦК України (ст. 625, 1054 — кредит, відповідальність за прострочення)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" },
-            { title: "Закон «Про захист прав споживачів» № 1023-XII", url: "https://zakon.rada.gov.ua/laws/show/1023-12#Text" }
-          ],
-          tip: "Звірте умови договору на дату укладення та перевірте позиції Великої Палати ВС щодо нарахування відсотків після строку."
-        },
-        {
-          id: "martial",
-          rx: /воєнн[а-яіїєґa-z]*\s+стан|війн|мобілізац|військов[а-яіїєґa-z]*\s+служб|сзч|дезертир/i,
-          label: "Воєнний стан / спецнорми", branch: "", justice: "",
-          stems: ["воєнн", "мобілізац", "військов"], flagMartial: true,
-          laws: [{ title: "Закон «Про правовий режим воєнного стану» № 389-VIII", url: "https://zakon.rada.gov.ua/laws/show/389-19#Text" }],
-          tip: "Обов'язково звіряйте чинну редакцію норми на конкретну дату — у період воєнного стану частину строків зупиняли й поновлювали."
-        },
-        {
-          id: "criminal_prop",
-          rx: /грабіж|крадіжк|розбій|шахрайств|вимаганн|привласнен|вбивств|тілесн|наркотичн|хабар|неправомірн[а-яіїєґa-z]*\s+вигод/i,
-          label: "Кримінальна кваліфікація", branch: "Кримінальний процес", justice: "кримінальн",
-          stems: ["грабіж", "крадіжк", "розбій", "шахрайств", "вимаганн", "вбивств", "тілесн", "наркотичн", "неправомірн"],
-          laws: [
-            { title: "Кримінальний кодекс України № 2341-III", url: "https://zakon.rada.gov.ua/laws/show/2341-14#Text" },
-            { title: "Кримінальний процесуальний кодекс України № 4651-VI", url: "https://zakon.rada.gov.ua/laws/show/4651-17#Text" }
-          ],
-          tip: "Перевірте кваліфікуючі ознаки (зокрема вчинення в умовах воєнного стану) та свіжу практику Касаційного кримінального суду ВС."
-        },
-        {
-          id: "dtp",
-          rx: /дтп|автоцивілк|осцпв|мтсбу|дорожн[а-яіїєґa-z]*\s+рух|страхов[а-яіїєґa-z]*\s+відшкод/i,
-          label: "ДТП / страхування", branch: "Цивільне / договірне право", justice: "",
-          stems: ["дорожн", "транспорт", "страхов", "відшкод"],
-          laws: [
-            { title: "ЦК України (ст. 1187 — відшкодування шкоди джерелом підвищеної небезпеки)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" },
-            { title: "КК України (ст. 286 — порушення правил безпеки дорожнього руху)", url: "https://zakon.rada.gov.ua/laws/show/2341-14#Text" }
-          ],
-          tip: "Розмежуйте цивільне відшкодування шкоди (ОСЦПВ / МТСБУ) та адміністративну чи кримінальну відповідальність водія."
-        },
-        {
-          id: "inheritance",
-          rx: /спадщ|спадк|заповіт|нотаріус[а-яіїєґa-z]*\s+спад/i,
-          label: "Спадкові спори", branch: "Цивільне / договірне право", justice: "цивільн",
-          stems: ["спадщ", "спадк", "заповіт"],
-          laws: [{ title: "ЦК України (Книга 6 «Спадкове право», ст. 1216–1308)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" }],
-          tip: "Перевірте 6-місячний строк прийняття спадщини та поважність причин його пропуску (ст. 1272 ЦК України)."
-        },
-        {
-          id: "idp",
-          rx: /впо|переселен|зруйнован[а-яіїєґa-z]*\s+житл|пошкоджен[а-яіїєґa-z]*\s+житл|євідновлен/i,
-          label: "ВПО / компенсація за житло", branch: "Адміністративне право", justice: "адміністративн",
-          stems: ["переселен", "житл", "компенсац"],
-          laws: [
-            { title: "Закон «Про забезпечення прав і свобод внутрішньо переміщених осіб» № 1706-VII", url: "https://zakon.rada.gov.ua/laws/show/1706-18#Text" },
-            { title: "Закон № 2923-IX (компенсація за пошкоджені та знищені об'єкти нерухомості)", url: "https://zakon.rada.gov.ua/laws/show/2923-20#Text" }
-          ],
-          tip: "Перевірте порядок оскарження відмови комісії в порядку КАС України та фіксацію пошкоджень."
-        },
-        {
-          id: "housing",
-          rx: /оренд[а-яіїєґa-z]*\s+житл|квартир|найм[а-яіїєґa-z]*\s+житл|комунальн|осбб|виселен/i,
-          label: "Житлові спори / оренда", branch: "Цивільне / договірне право", justice: "цивільн",
-          stems: ["житл", "квартир", "комунальн", "виселен", "найм"],
-          laws: [{ title: "ЦК України (гл. 58–59 — найм/оренда житла)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" }],
-          tip: "Звірте умови письмового договору найму та практику ВС щодо виселення й стягнення заборгованості за ЖКП."
-        },
-        {
-          id: "family",
-          rx: /алімент|розлучен|розірван[а-яіїєґa-z]*\s+шлюб|поділ[а-яіїєґa-z]*\s+майн|батьківськ|дитин/i,
-          label: "Сімейні спори", branch: "Сімейне / трудове право", justice: "цивільн",
-          stems: ["алімент", "шлюб", "сімейн", "дитин", "майн"],
-          laws: [
-            { title: "Сімейний кодекс України № 2947-III", url: "https://zakon.rada.gov.ua/laws/show/2947-14#Text" },
-            { title: "ЦПК України № 1618-IV", url: "https://zakon.rada.gov.ua/laws/show/1618-15#Text" }
-          ],
-          tip: "У спорах щодо дітей зверніть увагу на принцип найкращих інтересів дитини та мінімальний гарантований розмір аліментів."
-        },
-        {
-          id: "labor",
-          rx: /звільнен|поновлен[а-яіїєґa-z]*\s+на\s+робот|зарплат|трудов[а-яіїєґa-z]*\s+догов|кзпп|прогул/i,
-          label: "Трудові спори", branch: "Сімейне / трудове право", justice: "цивільн",
-          stems: ["трудов", "звільнен", "поновлен", "зарплат"],
-          laws: [{ title: "Кодекс законів про працю України (КЗпП)", url: "https://zakon.rada.gov.ua/laws/show/322-08#Text" }],
-          tip: "Перевірте дотримання строків звернення до суду (1 місяць у справах про звільнення — ст. 233 КЗпП)."
-        },
-        {
-          id: "land",
-          rx: /земельн|земл[іюя]|оренд[а-яіїєґa-z]*\s+земл|пай|сервітут|кадастр/i,
-          label: "Земельні / аграрні спори", branch: "Земельне / аграрне право", justice: "",
-          stems: ["земельн", "земл", "оренд", "сервітут"],
-          laws: [{ title: "Земельний кодекс України № 2768-III", url: "https://zakon.rada.gov.ua/laws/show/2768-14#Text" }],
-          tip: "Перевірте юрисдикцію спору (цивільна чи господарська) за суб'єктним складом сторін та правовим статусом ділянки."
-        },
-        {
-          id: "tax",
-          rx: /податк|ппр|повідомлен[а-яіїєґa-z]*-рішен|дпс|пдв|штраф[а-яіїєґa-z]*\s+податк/i,
-          label: "Податкові спори", branch: "Адміністративне право", justice: "адміністративн",
-          stems: ["податк", "пдв", "збор"],
-          laws: [
-            { title: "Податковий кодекс України № 2755-VI", url: "https://zakon.rada.gov.ua/laws/show/2755-17#Text" },
-            { title: "КАС України № 2747-IV (строки оскарження — ст. 122)", url: "https://zakon.rada.gov.ua/laws/show/2747-15#Text" }
-          ],
-          tip: "Перевірте строки адміністративного та судового оскарження ППР (ст. 56 ПКУ та ст. 122 КАСУ) й практику КАС ВС."
-        },
-        {
-          id: "pension",
-          rx: /пенсі[йяюї]|пфу|перерахун[а-яіїєґa-z]*\s+пенс/i,
-          label: "Пенсійні спори", branch: "Адміністративне право", justice: "адміністративн",
-          stems: ["пенсійн", "пенсі"],
-          laws: [
-            { title: "КАС України № 2747-IV", url: "https://zakon.rada.gov.ua/laws/show/2747-15#Text" },
-            { title: "Закон «Про адміністративну процедуру» № 2073-IX", url: "https://zakon.rada.gov.ua/laws/show/2073-20#Text" }
-          ],
-          tip: "Звірте 6-місячний строк звернення до адмінсуду та актуальні зразкові рішення Верховного Суду."
-        },
-        {
-          id: "commercial",
-          rx: /господарськ|поставк|підряд|неустойк|банкрутств|корпоративн/i,
-          label: "Господарські спори", branch: "Господарське право", justice: "господарськ",
-          stems: ["поставк", "підряд", "банкрутств", "корпоративн", "догов"],
-          laws: [
-            { title: "Господарський кодекс України № 436-IV", url: "https://zakon.rada.gov.ua/laws/show/436-15#Text" },
-            { title: "ГПК України № 1798-XII", url: "https://zakon.rada.gov.ua/laws/show/1798-12#Text" }
-          ],
-          tip: "Перевірте дотримання претензійного порядку (якщо передбачено договором) та правові висновки ОП КГС ВС."
-        },
-        {
-          id: "echr",
-          rx: /єспл|конвенці|hudoc|право\s+єс|eur-lex/i,
-          label: "ЄСПЛ / стандарти ЄС", branch: "", justice: "",
-          stems: ["єспл", "конвенці"], flagEchr: true,
-          laws: [
-            { title: "База практики ЄСПЛ (HUDOC)", url: "https://hudoc.echr.coe.int/" },
-            { title: "Офіційний портал права ЄС (EUR-Lex)", url: "https://eur-lex.europa.eu/" }
-          ],
-          tip: "Перевіряйте точні назви рішень ЄСПЛ (напр., «Справа X проти України») безпосередньо у HUDOC."
-        }
+        { id: "limitation", rx: /позовн[а-яіїєґa-z]*\s+давн|строк[а-яіїєґa-z]*\s+давн|4434-ix/i, label: "Позовна давність", branch: "Цивільне / договірне право", justice: "цивільн", stems: ["позовн", "давн"], laws: [{ title: "ЦК України (ст. 257, 261, Прикінцеві положення)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" }, { title: "Закон № 4434-IX від 14.05.2025 (поновлення позовної давності з 04.09.2025)", url: "https://zakon.rada.gov.ua/laws/show/4434-20#Text" }], tip: "Перевірте дату виникнення права на позов та вплив Закону № 4434-IX (поновлення перебігу позовної давності з 04.09.2025)." },
+        { id: "credit", rx: /кредит|позик|іпотек|банк[а-яіїєґa-z]*|простроч|інфляційн|3%\s*річн/i, label: "Кредитні / боргові спори", branch: "Цивільне / договірне право", justice: "цивільн", stems: ["кредит", "позик", "іпотек", "банк"], laws: [{ title: "ЦК України (ст. 625, 1054 — кредит, відповідальність за прострочення)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" }, { title: "Закон «Про захист прав споживачів» № 1023-XII", url: "https://zakon.rada.gov.ua/laws/show/1023-12#Text" }], tip: "Звірте умови договору на дату укладення та перевірте позиції Великої Палати ВС щодо нарахування відсотків після строку." },
+        { id: "martial", rx: /воєнн[а-яіїєґa-z]*\s+стан|війн|мобілізац|військов[а-яіїєґa-z]*\s+служб|сзч|дезертир/i, label: "Воєнний стан / спецнорми", branch: "", justice: "", stems: ["воєнн", "мобілізац", "військов"], flagMartial: true, laws: [{ title: "Закон «Про правовий режим воєнного стану» № 389-VIII", url: "https://zakon.rada.gov.ua/laws/show/389-19#Text" }], tip: "Обов'язково звіряйте чинну редакцію норми на конкретну дату — у період воєнного стану частину строків зупиняли й поновлювали." },
+        { id: "criminal_prop", rx: /грабіж|крадіжк|розбій|шахрайств|вимаганн|привласнен|вбивств|тілесн|наркотичн|хабар|неправомірн[а-яіїєґa-z]*\s+вигод/i, label: "Кримінальна кваліфікація", branch: "Кримінальний процес", justice: "кримінальн", stems: ["грабіж", "крадіжк", "розбій", "шахрайств", "вимаганн", "вбивств", "тілесн", "наркотичн", "неправомірн"], laws: [{ title: "Кримінальний кодекс України № 2341-III", url: "https://zakon.rada.gov.ua/laws/show/2341-14#Text" }, { title: "Кримінальний процесуальний кодекс України № 4651-VI", url: "https://zakon.rada.gov.ua/laws/show/4651-17#Text" }], tip: "Перевірте кваліфікуючі ознаки (зокрема вчинення в умовах воєнного стану) та свіжу практику Касаційного кримінального суду ВС." },
+        { id: "dtp", rx: /дтп|автоцивілк|осцпв|мтсбу|дорожн[а-яіїєґa-z]*\s+рух|страхов[а-яіїєґa-z]*\s+відшкод/i, label: "ДТП / страхування", branch: "Цивільне / договірне право", justice: "", stems: ["дорожн", "транспорт", "страхов", "відшкод"], laws: [{ title: "ЦК України (ст. 1187 — шкода джерелом підвищеної небезпеки)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" }, { title: "КК України (ст. 286 — безпека дорожнього руху)", url: "https://zakon.rada.gov.ua/laws/show/2341-14#Text" }], tip: "Розмежуйте цивільне відшкодування шкоди (ОСЦПВ / МТСБУ) та адміністративну чи кримінальну відповідальність водія." },
+        { id: "inheritance", rx: /спадщ|спадк|заповіт|нотаріус[а-яіїєґa-z]*\s+спад/i, label: "Спадкові спори", branch: "Цивільне / договірне право", justice: "цивільн", stems: ["спадщ", "спадк", "заповіт"], laws: [{ title: "ЦК України (Книга 6 «Спадкове право», ст. 1216–1308)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" }], tip: "Перевірте 6-місячний строк прийняття спадщини та поважність причин його пропуску (ст. 1272 ЦК України)." },
+        { id: "idp", rx: /впо|переселен|зруйнован[а-яіїєґa-z]*\s+житл|пошкоджен[а-яіїєґa-z]*\s+житл|євідновлен/i, label: "ВПО / компенсація за житло", branch: "Адміністративне право", justice: "адміністративн", stems: ["переселен", "житл", "компенсац"], laws: [{ title: "Закон «Про права ВПО» № 1706-VII", url: "https://zakon.rada.gov.ua/laws/show/1706-18#Text" }, { title: "Закон № 2923-IX (компенсація за знищене/пошкоджене житло)", url: "https://zakon.rada.gov.ua/laws/show/2923-20#Text" }], tip: "Перевірте порядок оскарження відмови комісії в порядку КАС України та фіксацію пошкоджень." },
+        { id: "housing", rx: /оренд[а-яіїєґa-z]*\s+житл|квартир|найм[а-яіїєґa-z]*\s+житл|комунальн|осбб|виселен/i, label: "Житлові спори / оренда", branch: "Цивільне / договірне право", justice: "цивільн", stems: ["житл", "квартир", "комунальн", "виселен", "найм"], laws: [{ title: "ЦК України (гл. 58–59 — найм/оренда житла)", url: "https://zakon.rada.gov.ua/laws/show/435-15#Text" }], tip: "Звірте умови письмового договору найму та практику ВС щодо виселення й стягнення заборгованості за ЖКП." },
+        { id: "family", rx: /алімент|розлучен|розірван[а-яіїєґa-z]*\s+шлюб|поділ[а-яіїєґa-z]*\s+майн|батьківськ|дитин/i, label: "Сімейні спори", branch: "Сімейне / трудове право", justice: "цивільн", stems: ["алімент", "шлюб", "сімейн", "дитин", "майн"], laws: [{ title: "Сімейний кодекс України № 2947-III", url: "https://zakon.rada.gov.ua/laws/show/2947-14#Text" }, { title: "ЦПК України № 1618-IV", url: "https://zakon.rada.gov.ua/laws/show/1618-15#Text" }], tip: "У спорах щодо дітей зверніть увагу на принцип найкращих інтересів дитини та мінімальний гарантований розмір аліментів." },
+        { id: "labor", rx: /звільнен|поновлен[а-яіїєґa-z]*\s+на\s+робот|зарплат|трудов[а-яіїєґa-z]*\s+догов|кзпп|прогул/i, label: "Трудові спори", branch: "Сімейне / трудове право", justice: "цивільн", stems: ["трудов", "звільнен", "поновлен", "зарплат"], laws: [{ title: "Кодекс законів про працю України (КЗпП)", url: "https://zakon.rada.gov.ua/laws/show/322-08#Text" }], tip: "Перевірте дотримання строків звернення до суду (1 місяць у справах про звільнення — ст. 233 КЗпП)." },
+        { id: "land", rx: /земельн|земл[іюя]|оренд[а-яіїєґa-z]*\s+земл|пай|сервітут|кадастр/i, label: "Земельні / аграрні спори", branch: "Земельне / аграрне право", justice: "", stems: ["земельн", "земл", "оренд", "сервітут"], laws: [{ title: "Земельний кодекс України № 2768-III", url: "https://zakon.rada.gov.ua/laws/show/2768-14#Text" }], tip: "Перевірте юрисдикцію спору (цивільна чи господарська) за суб'єктним складом сторін та правовим статусом ділянки." },
+        { id: "tax", rx: /податк|ппр|повідомлен[а-яіїєґa-z]*-рішен|дпс|пдв|штраф[а-яіїєґa-z]*\s+податк/i, label: "Податкові спори", branch: "Адміністративне право", justice: "адміністративн", stems: ["податк", "пдв", "збор"], laws: [{ title: "Податковий кодекс України № 2755-VI", url: "https://zakon.rada.gov.ua/laws/show/2755-17#Text" }, { title: "КАС України № 2747-IV (ст. 122)", url: "https://zakon.rada.gov.ua/laws/show/2747-15#Text" }], tip: "Перевірте строки адміністративного та судового оскарження ППР (ст. 56 ПКУ та ст. 122 КАСУ) й практику КАС ВС." },
+        { id: "pension", rx: /пенсі[йяюї]|пфу|перерахун[а-яіїєґa-z]*\s+пенс/i, label: "Пенсійні спори", branch: "Адміністративне право", justice: "адміністративн", stems: ["пенсійн", "пенсі"], laws: [{ title: "КАС України № 2747-IV", url: "https://zakon.rada.gov.ua/laws/show/2747-15#Text" }, { title: "Закон «Про адміністративну процедуру» № 2073-IX", url: "https://zakon.rada.gov.ua/laws/show/2073-20#Text" }], tip: "Звірте 6-місячний строк звернення до адмінсуду та актуальні зразкові рішення Верховного Суду." },
+        { id: "commercial", rx: /господарськ|поставк|підряд|неустойк|банкрутств|корпоративн/i, label: "Господарські спори", branch: "Господарське право", justice: "господарськ", stems: ["поставк", "підряд", "банкрутств", "корпоративн", "догов"], laws: [{ title: "Господарський кодекс України № 436-IV", url: "https://zakon.rada.gov.ua/laws/show/436-15#Text" }, { title: "ГПК України № 1798-XII", url: "https://zakon.rada.gov.ua/laws/show/1798-12#Text" }], tip: "Перевірте дотримання претензійного порядку (якщо передбачено договором) та правові висновки ОП КГС ВС." },
+        { id: "echr", rx: /єспл|конвенці|hudoc|право\s+єс|eur-lex/i, label: "ЄСПЛ / стандарти ЄС", branch: "", justice: "", stems: ["єспл", "конвенці"], flagEchr: true, laws: [{ title: "База практики ЄСПЛ (HUDOC)", url: "https://hudoc.echr.coe.int/" }, { title: "Офіційний портал права ЄС (EUR-Lex)", url: "https://eur-lex.europa.eu/" }], tip: "Перевіряйте точні назви рішень ЄСПЛ (напр., «Справа X проти України») безпосередньо у HUDOC." }
       ];
 
       const STOP_WORDS = new Set([
         "чи","як","яка","який","яке","які","що","де","коли","хто","чому","під","час","для","про","або","та","і","й","на","за","при","від","до","по","із","зі","в","у","з","о","не","ні","це","цей","ця","ці","той","така","такий","можна","треба","потрібно","буде","було","був","була","були","є","україни","україна","свіжа","актуальна","нова","практика","верховного","суду","вс","рішення","постанова","постанови","ухвала","ухвали","стаття","статті","ст","кодексу","кодекс","закону","закон","також","між","після","перед","через","над","його","її","їх","свої","свій","розмір","порядок","умови","питання","оскаржити","стягнути","отримати","подати","визнати","поновилася","поновилась","збільшити","зменшити","спливу","строку","строк","право","права","знайти","покажи","яку","стан","стану"
       ]);
 
-      // Пре-індексація записів один раз (пришвидшує пошук по 15 000 записів у 5–10 разів)
+      const FULL_CODE_NAMES = [
+        { rx: /кримінальн[а-яіїєґ]*\s+процесуальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "кпк" },
+        { rx: /кримінальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "кк" },
+        { rx: /цивільн[а-яіїєґ]*\s+процесуальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "цпк" },
+        { rx: /цивільн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "цк" },
+        { rx: /сімейн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "ск" },
+        { rx: /земельн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "зк" },
+        { rx: /господарськ[а-яіїєґ]*\s+процесуальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "гпк" },
+        { rx: /господарськ[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "гк" },
+        { rx: /кодекс[а-яіїєґ]*\s+адміністративн[а-яіїєґ]*\s+судочинств[а-яіїєґ]*/i, key: "кас" },
+        { rx: /податков[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "пк" },
+        { rx: /кодекс[а-яіїєґ]*\s+законів\s+про\s+прац[а-яіїєґ]*/i, key: "кзпп" },
+        { rx: /кодекс[а-яіїєґ]*\s+україни\s+про\s+адміністративн[а-яіїєґ]*\s+правопорушен/i, key: "купап" }
+      ];
+
+      const KNOWN_LAWS = {
+        "4434-ix": { title: "Закон № 4434-IX (поновлення позовної давності з 04.09.2025)", rada: "4434-20", warn: "Перевірте дату спору: перебіг позовної давності поновлено з 04.09.2025." },
+        "389-viii": { title: "Закон № 389-VIII «Про правовий режим воєнного стану»", rada: "389-19", warn: "Спецнорми воєнного стану — перевіряйте редакцію на конкретну дату." },
+        "2297-vi": { title: "Закон № 2297-VI «Про захист персональних даних»", rada: "2297-17", warn: "" },
+        "1023-xii": { title: "Закон № 1023-XII «Про захист прав споживачів»", rada: "1023-12", warn: "" },
+        "2073-ix": { title: "Закон № 2073-IX «Про адміністративну процедуру»", rada: "2073-20", warn: "" },
+        "1706-vii": { title: "Закон № 1706-VII «Про права ВПО»", rada: "1706-18", warn: "" },
+        "2923-ix": { title: "Закон № 2923-IX (компенсація за знищене/пошкоджене житло)", rada: "2923-20", warn: "" }
+      };
+
       function preindexRecords(list) {
         for (let i = 0; i < list.length; i++) {
           const r = list[i];
@@ -555,7 +522,11 @@
 
       let state = {
         caseCode: "", caseBranch: "Цивільне / договірне право", caseDate: "", caseDisputeDate: "",
-        lastQuestion: "", flags: { ai: false, martial: false, echr: false }, checks: {}, sources: []
+        lastQuestion: "", theme: "light",
+        flags: { ai: false, martial: false, echr: false },
+        stages: { q: false, laws: false, sc: false, audit: false, report: false },
+        risks: { r_edition: false, r_fulltext: false, r_ai: false, r_anon: false },
+        sources: []
       };
       let lastRouteQuery = "";
       let searchLimit = 20;
@@ -569,9 +540,11 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            state = Object.assign(state, parsed);
-            state.flags = Object.assign({ ai: false, martial: false, echr: false }, parsed.flags || {});
+            const p = JSON.parse(raw);
+            state = Object.assign(state, p);
+            state.flags = Object.assign({ ai: false, martial: false, echr: false }, p.flags || {});
+            state.stages = Object.assign({ q: false, laws: false, sc: false, audit: false, report: false }, p.stages || {});
+            state.risks = Object.assign({ r_edition: false, r_fulltext: false, r_ai: false, r_anon: false }, p.risks || {});
           }
         } catch (e) {}
       };
@@ -596,6 +569,89 @@
         if (!uniq.length) return html;
         const rx = new RegExp(`(${uniq.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
         return html.replace(rx, "<mark>$1</mark>");
+      }
+
+      function applyTheme() {
+        const dark = state.theme === "dark";
+        document.body.classList.toggle("dark", dark);
+        document.getElementById("btnTheme").textContent = dark ? "☀️ Світла" : "🌙 Темна";
+      }
+
+      function markStage(key) {
+        if (!state.stages[key]) { state.stages[key] = true; save(); renderStepper(); }
+      }
+
+      function renderStepper() {
+        const map = [["st1", state.stages.q], ["st2", state.stages.laws], ["st3", state.stages.sc], ["st4", state.stages.audit], ["st5", state.stages.report]];
+        map.forEach(([id, ok], idx) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.toggle("done", Boolean(ok));
+          el.querySelector(".st-num").textContent = ok ? "✓" : String(idx + 1);
+        });
+      }
+
+      function renderKpiDashboard(updatedAt) {
+        const counts = { civ: 0, crim: 0, adm: 0, hosp: 0, other: 0 };
+        for (let i = 0; i < edrsrIndex.length; i++) {
+          const j = edrsrIndex[i]._just;
+          if (j.includes("цивільн")) counts.civ++;
+          else if (j.includes("кримінальн")) counts.crim++;
+          else if (j.includes("адміністративн")) counts.adm++;
+          else if (j.includes("господарськ")) counts.hosp++;
+          else counts.other++;
+        }
+        const tot = edrsrIndex.length || 1;
+        const segs = [
+          { name: "Цивільне", c: counts.civ, color: "#2563eb" },
+          { name: "Кримінальне", c: counts.crim, color: "#dc2626" },
+          { name: "Адміністративне", c: counts.adm, color: "#d97706" },
+          { name: "Господарське", c: counts.hosp, color: "#15803d" }
+        ].filter((s) => s.c > 0);
+        document.getElementById("distBar").innerHTML = segs.map((s) => `<div class="dist-seg" style="width:${((s.c / tot) * 100).toFixed(1)}%; background:${s.color};" title="${s.name}: ${s.c}"></div>`).join("");
+        document.getElementById("distLegend").innerHTML = segs.map((s) => `<span><span class="dot" style="background:${s.color};"></span>${s.name}: <strong>${s.c}</strong> (${Math.round((s.c / tot) * 100)}%)</span>`).join("") + (updatedAt ? `<span>• Оновлено: <strong>${esc(updatedAt)}</strong></span>` : "");
+      }
+
+      function renderPassportSummary() {
+        const parts = [state.caseCode || "Без коду", state.caseBranch];
+        if (state.caseDate) parts.push(fmtDateUA(state.caseDate));
+        document.getElementById("passportSummaryPill").textContent = parts.join(" • ");
+      }
+
+      function renderRiskLight() {
+        const done = RISK_CHECKS.filter((r) => state.risks[r.id]).length;
+        const total = RISK_CHECKS.length;
+        const wrap = document.getElementById("riskContainer");
+        wrap.innerHTML = RISK_CHECKS.map((r) => `
+          <label class="risk-item ${state.risks[r.id] ? "checked" : ""}">
+            <input type="checkbox" data-rid="${r.id}" ${state.risks[r.id] ? "checked" : ""} />
+            <div><strong>${esc(r.title)}</strong><div style="font-size:11px; color:var(--text-soft); margin-top:2px;">${esc(r.desc)}</div></div>
+          </label>
+        `).join("");
+        wrap.querySelectorAll("input[data-rid]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            state.risks[cb.dataset.rid] = cb.checked;
+            save();
+            renderRiskLight();
+          });
+        });
+
+        const pill = document.getElementById("riskPill");
+        const badge = document.getElementById("statusBadge");
+        if (done === total) {
+          pill.className = "pill green";
+          pill.textContent = "✓ 4 / 4 — відповідь верифіковано";
+          badge.textContent = "✓ Верифіковано (4 / 4)";
+          badge.classList.add("verified");
+        } else {
+          pill.className = done === 0 ? "pill red" : "pill amber";
+          pill.textContent = `${done} / ${total} — ${done === 0 ? "є неперевірені ризики" : "у роботі"}`;
+          badge.textContent = done === 0 ? "Чернетка (0 / 4)" : `У роботі (${done} / 4)`;
+          badge.classList.remove("verified");
+        }
+        document.getElementById("trackerCount").textContent = String(state.sources.length);
+        renderPassportSummary();
+        renderStepper();
       }
 
       function parseArticleQuery(raw) {
@@ -638,26 +694,17 @@
         const keywords = extractKeywords(q);
         const docType = detectDocType(q);
 
-        let branch = "";
-        let justice = "";
-        let flagMartial = false;
-        let flagEchr = false;
-        const lawsMap = new Map();
-        const tips = [];
-        const labels = [];
-        const stemSet = new Set();
+        let branch = "", justice = "", flagMartial = false, flagEchr = false;
+        const lawsMap = new Map(), tips = [], labels = [], stemSet = new Set();
 
         if (parsedArt) {
           const cm = CODES[parsedArt.codeKey];
           if (cm) {
-            branch = cm.branch;
-            justice = cm.justice;
+            branch = cm.branch; justice = cm.justice;
             labels.push(`ст. ${parsedArt.art} ${cm.name}`);
             const artUrl = `https://zakon.rada.gov.ua/laws/show/${cm.rada}#Text`;
             lawsMap.set(artUrl, { title: `${cm.name} (ст. ${parsedArt.art}) — офіційний текст`, url: artUrl });
-          } else {
-            labels.push(`ст. ${parsedArt.art}`);
-          }
+          } else { labels.push(`ст. ${parsedArt.art}`); }
         }
 
         matchedRules.forEach((rule) => {
@@ -671,22 +718,15 @@
           (rule.stems || []).forEach((st) => stemSet.add(st));
         });
 
-        keywords.forEach((k) => {
-          const st = toStem(k);
-          if (st.length >= 4) stemSet.add(st);
-        });
-
+        keywords.forEach((k) => { const st = toStem(k); if (st.length >= 4) stemSet.add(st); });
         const stems = Array.from(stemSet);
         const laws = Array.from(lawsMap.values());
         if (!laws.length) {
-          laws.push({
-            title: "Пошук норм на офіційному порталі Верховної Ради",
-            url: `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua " + (keywords.join(" ") || q))}`
-          });
+          laws.push({ title: "Пошук норм на офіційному порталі Верховної Ради", url: `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua " + (keywords.join(" ") || q))}` });
         }
 
         const dateContext = (state.caseDate || state.caseDisputeDate)
-          ? `Ключові дати кейсу: виникнення правовідносин — ${fmtDateUA(state.caseDate)}, порушення / звернення — ${fmtDateUA(state.caseDisputeDate)}.`
+          ? `Ключові дати кейсу: виникнення — ${fmtDateUA(state.caseDate)}, порушення / звернення — ${fmtDateUA(state.caseDisputeDate)}.`
           : "";
 
         const safePrompt = [
@@ -749,9 +789,7 @@
             if (effJustice && !r._just.includes(effJustice)) continue;
             if (effType && !r._type.includes(effType)) continue;
             let score = 0;
-            for (let j = 0; j < stems.length; j++) {
-              if (r._cat.includes(stems[j])) score += 3;
-            }
+            for (let j = 0; j < stems.length; j++) { if (r._cat.includes(stems[j])) score += 3; }
             if (score > 0) scored.push({ rec: r, score });
           }
           scored.sort((a, b) => (b.score - a.score) || String(b.rec.date || "").localeCompare(String(a.rec.date || "")));
@@ -768,50 +806,58 @@
         return { mode: "keyword", parsedArt: null, codeMeta: null, smart: null, effJustice: jf, effType: tf, hiTerms: tokens, matches };
       }
 
+      function getNormWarning(codeKey, art) {
+        const k = codeKey.replace(/у$/, "");
+        if (k === "цк" && ["257", "261", "267"].includes(art)) return "Увага: перевірте вплив воєнного стану та Закону № 4434-IX (поновлення позовної давності з 04.09.2025).";
+        if (k === "кк" && ["185", "186", "187", "189", "190", "191"].includes(art)) return "Увага: перевірте чинну редакцію ч. 4 (вчинення в умовах воєнного стану).";
+        if (k === "гк") return "Увага: обов'язково перевірте актуальний статус дії Господарського кодексу України на zakon.rada.gov.ua!";
+        return "";
+      }
+
+      function extractLegalNorms(rawText) {
+        let normText = String(rawText || "");
+        FULL_CODE_NAMES.forEach((fc) => { normText = normText.replace(fc.rx, fc.key.toUpperCase()); });
+        const found = new Map();
+        const rxArt = /(?:ст\.?\s*ст\.?|статт[яіїюямие]*|ст\.?)\s*(\d{1,4}(?:-\d+)?(?:\s*(?:,|та|і)\s*\d{1,4}(?:-\d+)?){0,6})\s*(кку?|кпку?|цку?|цпку?|ску?|кзпп|зку?|гку?|гпку?|касу?|пку?|купап)(?:\s+україни)?/gi;
+        let m;
+        while ((m = rxArt.exec(normText))) {
+          const codeKey = m[2].toLowerCase();
+          const cm = CODES[codeKey];
+          if (!cm) continue;
+          const arts = m[1].split(/(?:,|та|і)/i).map((x) => x.trim()).filter((x) => /^\d{1,4}(?:-\d+)?$/.test(x));
+          arts.forEach((art) => {
+            const id = `${cm.rada}:${art}`;
+            if (!found.has(id)) {
+              found.set(id, { title: `ст. ${art} ${cm.name}`, url: `https://zakon.rada.gov.ua/laws/show/${cm.rada}#Text`, warn: getNormWarning(codeKey, art), kind: "Кодекс" });
+            }
+          });
+        }
+        const rxLaw = /(?:закон[а-яіїєґ]*\s*(?:україни)?[^\n.;]{0,40}?)?№\s*(\d{3,4}-[ivx]+)/gi;
+        while ((m = rxLaw.exec(rawText))) {
+          const numRaw = m[1].toUpperCase(), numKey = numRaw.toLowerCase(), id = `law:${numKey}`;
+          if (!found.has(id)) {
+            const known = KNOWN_LAWS[numKey];
+            found.set(id, {
+              title: known ? known.title : `Закон України № ${numRaw}`,
+              url: known ? `https://zakon.rada.gov.ua/laws/show/${known.rada}#Text` : `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua " + numRaw)}`,
+              warn: known ? known.warn : "Перевірте чинну редакцію цього закону на офіційному порталі ВРУ.",
+              kind: "Закон"
+            });
+          }
+        }
+        return Array.from(found.values());
+      }
+
       function switchTab(name) {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
         document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
       }
 
-      function renderPassportSummary() {
-        const parts = [state.caseCode || "Без коду", state.caseBranch];
-        if (state.caseDate) parts.push(fmtDateUA(state.caseDate));
-        document.getElementById("passportSummaryPill").textContent = parts.join(" • ");
-      }
-
-      function renderProgress() {
-        const total = STEPS.reduce((a, s) => a + s.items.length, 0);
-        const done = Object.values(state.checks).filter(Boolean).length;
-        const pct = Math.round((done / total) * 100);
-        document.getElementById("progressText").textContent = `${done} / ${total} пунктів (${pct}%)`;
-        document.getElementById("statusBadge").textContent = done === 0 ? "Чернетка" : (done === total ? "Верифіковано" : "У роботі");
-        document.getElementById("checklistPill").textContent = `${done} / ${total} (${pct}%)`;
-        document.getElementById("progFill").style.width = `${pct}%`;
-        document.getElementById("trackerCount").textContent = String(state.sources.length);
-        renderPassportSummary();
-      }
-
-      function renderSteps() {
-        const wrap = document.getElementById("stepsContainer");
-        wrap.innerHTML = STEPS.map((st, si) => `
-          <div class="step-item">
-            <h4>${esc(st.title)}</h4>
-            ${st.items.map((txt, ii) => {
-              const id = `s${si}_${ii}`;
-              return `<label class="check-row"><input type="checkbox" data-cid="${id}" ${state.checks[id] ? "checked" : ""}/><span>${esc(txt)}</span></label>`;
-            }).join("")}
-          </div>
-        `).join("");
-        wrap.querySelectorAll("input[data-cid]").forEach((cb) => {
-          cb.addEventListener("change", () => { state.checks[cb.dataset.cid] = cb.checked; save(); renderProgress(); });
-        });
-      }
-
       function renderTracker() {
         const tb = document.getElementById("trackerBody");
         if (!state.sources.length) {
-          tb.innerHTML = `<tr><td colspan="5" style="color:var(--slate-500);">Поки що немає доданих джерел. Знайдіть постанову ВС вище та натисніть «+ У трекер» або додайте закон вручну.</td></tr>`;
-          renderProgress();
+          tb.innerHTML = `<tr><td colspan="5" style="color:var(--text-soft);">Поки що немає доданих джерел. Додайте закони на 1-й вкладці або постанови ВС вище — саме вони потраплять у чистий PDF-протокол.</td></tr>`;
+          renderRiskLight();
           return;
         }
         tb.innerHTML = state.sources.map((s, idx) => `
@@ -826,7 +872,7 @@
         tb.querySelectorAll("button[data-del]").forEach((b) => {
           b.addEventListener("click", () => { state.sources.splice(Number(b.dataset.del), 1); save(); renderTracker(); });
         });
-        renderProgress();
+        renderRiskLight();
       }
 
       function addRecordToTracker(m, tag, btnEl) {
@@ -839,20 +885,91 @@
         state.sources.push({
           docId: m.doc_id || "",
           title: `${m.type || "Постанова"} (${m.court || "ВС"}) від ${fmtDateUA(m.date)} у справі № ${m.cause_num || m.doc_id}`,
-          level: "1",
-          checkedAt: new Date().toISOString().slice(0, 10),
+          level: "1", checkedAt: new Date().toISOString().slice(0, 10),
           url: m.url || `https://reyestr.court.gov.ua/Review/${m.doc_id}`,
           note: parts.join(" • ") || tag
         });
-        save();
-        renderTracker();
+        markStage("sc");
+        save(); renderTracker();
         if (btnEl) { btnEl.textContent = "✓ У трекері"; btnEl.className = "btn sm added"; }
         toast("Додано до протоколу");
       }
 
       function copyCitation(m) {
-        const cite = formatCitation(m);
-        navigator.clipboard.writeText(cite).then(() => toast("Цитату скопійовано")).catch(() => toast("Не вдалося скопіювати"));
+        navigator.clipboard.writeText(formatCitation(m)).then(() => toast("Цитату скопійовано")).catch(() => toast("Не вдалося скопіювати"));
+      }
+
+      function buildCleanPrintSheet() {
+        const today = fmtDateUA(new Date().toISOString().slice(0, 10));
+        const doneRisks = RISK_CHECKS.filter((r) => state.risks[r.id]).length;
+        const statusTxt = doneRisks === RISK_CHECKS.length ? "ВЕРИФІКОВАНО (4 / 4)" : `ЧЕРНЕТКА (${doneRisks} / 4)`;
+        const flagsTxt = [state.flags.ai ? "Залучався ШІ" : "", state.flags.martial ? "Воєнний стан" : "", state.flags.echr ? "ЄСПЛ / право ЄС" : ""].filter(Boolean).join(", ") || "Не вказано";
+        const stageLabels = [
+          ["1. Питання сформульовано", state.stages.q],
+          ["2. Закони ВРУ підібрано / перевірено", state.stages.laws],
+          ["3. Практику ВС звірено", state.stages.sc],
+          ["4. Аудит тексту / норм НПА", state.stages.audit],
+          ["5. Протокол сформовано", true]
+        ];
+        const rowsHtml = state.sources.length
+          ? state.sources.map((s, i) => `<tr><td>${i + 1}</td><td><strong>${esc(s.title)}</strong>${s.url ? `<br><span style="font-size:8pt; color:#475569;">${esc(s.url)}</span>` : ""}</td><td>Рівень ${esc(s.level || "1")}</td><td>${esc(fmtDateUA(s.checkedAt))}</td><td>${esc(s.note || "—")}</td></tr>`).join("")
+          : `<tr><td colspan="5">Джерела ще не додані до протоколу.</td></tr>`;
+
+        document.getElementById("printProtocolSheet").innerHTML = `
+          <div class="p-head">
+            <div>
+              <h2 class="p-title">ПРОТОКОЛ ВЕРИФІКАЦІЇ ПРАВОВОГО ПОШУКУ</h2>
+              <div class="p-meta">ІПП № 20 • «Від юридичного питання до перевіреної відповіді» • НАВС</div>
+            </div>
+            <div class="p-meta" style="text-align:right;">
+              <strong>Статус:</strong> ${statusTxt}<br>
+              <strong>Дата формування:</strong> ${today}
+            </div>
+          </div>
+
+          <div class="p-sec">
+            <h3>1. Анонімізований паспорт кейсу (без ПІБ, Закон № 2297-VI)</h3>
+            <div class="p-grid">
+              <div><strong>Умовний код кейсу:</strong> ${esc(state.caseCode || "—")}</div>
+              <div><strong>Галузь права:</strong> ${esc(state.caseBranch)}</div>
+              <div><strong>Дата виникнення правовідносин:</strong> ${esc(fmtDateUA(state.caseDate))}</div>
+              <div><strong>Дата порушення / звернення:</strong> ${esc(fmtDateUA(state.caseDisputeDate))}</div>
+              <div style="grid-column:1/-1;"><strong>Спецмаркери:</strong> ${esc(flagsTxt)}</div>
+              <div style="grid-column:1/-1;"><strong>Юридичне питання:</strong> ${esc(state.lastQuestion || "—")}</div>
+            </div>
+          </div>
+
+          <div class="p-sec">
+            <h3>2. Пройдені етапи маршруту та Світлофор ризиків</h3>
+            <table class="p-table">
+              <thead><tr><th>Етап цифрового маршруту</th><th>Статус</th><th>Контрольна точка (Світлофор ризиків)</th><th>Статус</th></tr></thead>
+              <tbody>
+                ${[0, 1, 2, 3].map((i) => `
+                  <tr>
+                    <td>${stageLabels[i][0]}</td>
+                    <td><strong>${stageLabels[i][1] ? "✓ Виконано" : "—"}</strong></td>
+                    <td>${esc(RISK_CHECKS[i].title)}</td>
+                    <td><strong>${state.risks[RISK_CHECKS[i].id] ? "✓ Так" : "⚠ Ні"}</strong></td>
+                  </tr>
+                `).join("")}
+                <tr><td>${stageLabels[4][0]}</td><td><strong>✓ Виконано</strong></td><td colspan="2"><strong>Підсумкова оцінка:</strong> ${statusTxt}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-sec">
+            <h3>3. Верифіковані джерела права та судової практики (${state.sources.length})</h3>
+            <table class="p-table">
+              <thead><tr><th style="width:28px;">№</th><th>Назва закону / постанови ВС та посилання</th><th style="width:68px;">Рівень</th><th style="width:74px;">Дата</th><th>Короткий висновок</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div class="p-foot">
+            <span>Персональні дані сторін анонімізовано відповідно до Закону України «Про захист персональних даних» № 2297-VI.</span>
+            <span>Навігатор правового пошуку v2.6</span>
+          </div>
+        `;
       }
 
       function renderRouteResult() {
@@ -864,18 +981,16 @@
         }
         lastRouteQuery = q;
         state.lastQuestion = q;
+        markStage("q");
+
         const res = analyzeLegalQuestion(q);
         const scRes = runScFilter(q, "", "");
         const top3 = scRes.matches.slice(0, 3);
 
-        if (res.branch) {
-          state.caseBranch = res.branch;
-          document.getElementById("caseBranch").value = res.branch;
-        }
+        if (res.branch) { state.caseBranch = res.branch; document.getElementById("caseBranch").value = res.branch; }
         if (res.flagMartial) { document.getElementById("flagMartial").checked = true; state.flags.martial = true; }
         if (res.flagEchr) { document.getElementById("flagEchr").checked = true; state.flags.echr = true; }
-        save();
-        renderPassportSummary();
+        save(); renderPassportSummary();
 
         const edrsrSearchUrl = `https://www.google.com/search?q=${encodeURIComponent("site:reyestr.court.gov.ua " + (res.keywords.join(" ") || q))}`;
         const supremeSearchUrl = `https://www.google.com/search?q=${encodeURIComponent("site:supreme.court.gov.ua " + (res.keywords.join(" ") || q))}`;
@@ -884,7 +999,7 @@
           ? top3.map((m, i) => `
               <div class="mini-case">
                 <div><strong>Справа № ${esc(m.cause_num || "—")}</strong> • ${esc(m.type || "Постанова")} від ${esc(fmtDateUA(m.date))}</div>
-                <div style="color:var(--slate-700); margin:2px 0;">${highlightText(m.category || m.court || "", scRes.hiTerms)}</div>
+                <div style="color:var(--text-muted); margin:2px 0;">${highlightText(m.category || m.court || "", scRes.hiTerms)}</div>
                 <div class="btn-row no-print" style="margin-top:5px;">
                   <a class="btn sm" href="${esc(m.url || ("https://reyestr.court.gov.ua/Review/" + m.doc_id))}" target="_blank" rel="noopener noreferrer">ЄДРСР ↗</a>
                   <button class="btn sm" data-topcite="${i}" type="button">Цитата</button>
@@ -892,13 +1007,13 @@
                 </div>
               </div>
             `).join("")
-          : `<div style="font-size:12px; color:var(--slate-500); margin-top:6px;">У локальній вибірці точних збігів немає — скористайтеся переходом у повний ЄДРСР нижче.</div>`;
+          : `<div style="font-size:12px; color:var(--text-soft); margin-top:6px;">У локальній вибірці точних збігів немає — скористайтеся переходом у повний ЄДРСР нижче.</div>`;
 
         box.innerHTML = `
           <div class="route-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
               <div>
-                <strong style="color:var(--navy);">Персональний маршрут перевірки сформовано</strong>
+                <strong>Персональний маршрут перевірки сформовано</strong>
                 <div class="tags" style="margin-top:4px;">
                   ${res.branch ? `<span class="tag just">${esc(res.branch)}</span>` : ""}
                   ${res.docType ? `<span class="tag doc">Форма: ${esc(res.docType)}</span>` : ""}
@@ -915,7 +1030,7 @@
               <div class="route-step">
                 <h5>1. Офіційні закони (zakon.rada.gov.ua)</h5>
                 <div class="btn-row" style="margin-top:6px;">
-                  ${res.laws.map((l) => `<a class="btn sm" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ↗</a>`).join("")}
+                  ${res.laws.map((l) => `<a class="btn sm" data-lawlink="1" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ↗</a>`).join("")}
                 </div>
                 <div class="btn-row no-print" style="margin-top:8px;">
                   <button class="btn sm" id="btnAddRouteLaws" type="button">+ Додати закони у протокол</button>
@@ -935,41 +1050,32 @@
 
             <div class="route-step" style="margin-top:10px;">
               <h5>3. Безпечний промпт для ШІ (ChatGPT / Gemini) + подальший антифейк-аудит</h5>
-              <div style="font-size:12px; color:var(--slate-700);">Скопіюйте цей промпт у ШІ, а отриману відповідь вставте на 2-й вкладці у блок «Перевірка тексту від ШІ на галюцинації»:</div>
+              <div style="font-size:12px; color:var(--text-muted);">Скопіюйте цей промпт у ШІ, а отриману відповідь вставте на 2-й вкладці в блок аудиту тексту:</div>
               <pre class="prompt-pre">${esc(res.safePrompt)}</pre>
               <div class="btn-row no-print" style="margin-top:8px;">
                 <button class="btn sm success" id="btnCopySafePrompt" type="button">Скопіювати безпечний промпт</button>
-                <button class="btn sm" id="btnGoAiAudit" type="button">Перейти до ШІ-аудиту (2-га вкладка) →</button>
+                <button class="btn sm" id="btnGoAiAudit" type="button">Перейти до аудиту (2-га вкладка) →</button>
               </div>
             </div>
           </div>
         `;
 
-        box.querySelectorAll("button[data-topcite]").forEach((b) => {
-          b.addEventListener("click", () => copyCitation(top3[Number(b.dataset.topcite)]));
-        });
-        box.querySelectorAll("button[data-topadd]").forEach((b) => {
-          b.addEventListener("click", () => addRecordToTracker(top3[Number(b.dataset.topadd)], "Маршрут ВС", b));
-        });
+        box.querySelectorAll("a[data-lawlink]").forEach((a) => a.addEventListener("click", () => markStage("laws")));
+        box.querySelectorAll("button[data-topcite]").forEach((b) => b.addEventListener("click", () => copyCitation(top3[Number(b.dataset.topcite)])));
+        box.querySelectorAll("button[data-topadd]").forEach((b) => b.addEventListener("click", () => addRecordToTracker(top3[Number(b.dataset.topadd)], "Маршрут ВС", b)));
         document.getElementById("btnOpenRouteSC").addEventListener("click", () => {
-          document.getElementById("justiceFilter").value = "";
-          document.getElementById("typeFilter").value = "";
-          autoSetJustice = false; autoSetType = false;
-          searchLimit = 20;
+          document.getElementById("justiceFilter").value = ""; document.getElementById("typeFilter").value = "";
+          autoSetJustice = false; autoSetType = false; searchLimit = 20;
           document.getElementById("edrsrQuery").value = q;
-          switchTab("tracker");
-          renderSearch();
+          switchTab("tracker"); renderSearch();
         });
         document.getElementById("btnCopySafePrompt").addEventListener("click", () => {
           navigator.clipboard.writeText(res.safePrompt).then(() => toast("Безпечний промпт скопійовано")).catch(() => toast("Не вдалося скопіювати"));
-          document.getElementById("flagAI").checked = true;
-          state.flags.ai = true; save();
+          document.getElementById("flagAI").checked = true; state.flags.ai = true; save();
         });
         document.getElementById("btnGoAiAudit").addEventListener("click", () => {
-          document.getElementById("flagAI").checked = true;
-          state.flags.ai = true; save();
-          switchTab("tracker");
-          document.getElementById("aiText").focus();
+          document.getElementById("flagAI").checked = true; state.flags.ai = true; save();
+          switchTab("tracker"); document.getElementById("aiText").focus();
         });
         document.getElementById("btnAddRouteLaws").addEventListener("click", () => {
           const today = new Date().toISOString().slice(0, 10);
@@ -980,7 +1086,7 @@
               added++;
             }
           });
-          save(); renderTracker();
+          markStage("laws"); save(); renderTracker();
           toast(added ? `Додано законів: ${added}` : "Усі ці закони вже є у протоколі");
         });
       }
@@ -988,7 +1094,6 @@
       function renderSearch(keepLimit) {
         if (!keepLimit) searchLimit = 20;
         const q = (document.getElementById("edrsrQuery").value || "").trim();
-        // Якщо попередній фільтр був виставлений автоматично (не руками), скидаємо його перед новим запитом
         if (autoSetJustice) { document.getElementById("justiceFilter").value = ""; autoSetJustice = false; }
         if (autoSetType) { document.getElementById("typeFilter").value = ""; autoSetType = false; }
 
@@ -1002,74 +1107,41 @@
         }
 
         const { mode, parsedArt, codeMeta, smart, effJustice, effType, hiTerms, matches: all } = runScFilter(q, jFilter, tFilter);
-        if ((mode === "article" || mode === "smart") && effJustice && !jFilter) {
-          document.getElementById("justiceFilter").value = effJustice;
-          autoSetJustice = true;
-        }
-        if ((mode === "article" || mode === "smart") && effType && !tFilter) {
-          document.getElementById("typeFilter").value = effType;
-          autoSetType = true;
-        }
+        if ((mode === "article" || mode === "smart") && effJustice && !jFilter) { document.getElementById("justiceFilter").value = effJustice; autoSetJustice = true; }
+        if ((mode === "article" || mode === "smart") && effType && !tFilter) { document.getElementById("typeFilter").value = effType; autoSetType = true; }
+        if (all.length) markStage("sc");
 
         let bannerHtml = "";
         if (mode === "article" && parsedArt) {
           const codeTitle = codeMeta ? `ст. ${parsedArt.art} ${codeMeta.name}` : `ст. ${parsedArt.art}`;
-          const radaLink = codeMeta
-            ? `https://zakon.rada.gov.ua/laws/show/${codeMeta.rada}#Text`
-            : `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua ст. " + parsedArt.art)}`;
+          const radaLink = codeMeta ? `https://zakon.rada.gov.ua/laws/show/${codeMeta.rada}#Text` : `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua ст. " + parsedArt.art)}`;
           const edrsrArtLink = `https://www.google.com/search?q=${encodeURIComponent('site:reyestr.court.gov.ua "ст. ' + parsedArt.art + (codeMeta ? " " + codeMeta.name.split(" ")[0] : "") + '"')}`;
-
-          bannerHtml = `
-            <div class="res-box res-info">
-              <strong>Фільтр за статтею (${esc(codeTitle)}):</strong> пошук виконано по категоріях спорів (без збігів у номерах справ та ID).
-              <div class="btn-row" style="margin-top:6px;">
-                <a class="btn sm" href="${radaLink}" target="_blank" rel="noopener noreferrer">Відкрити ${esc(codeTitle)} на Раді ↗</a>
-                <a class="btn sm" href="${edrsrArtLink}" target="_blank" rel="noopener noreferrer">Усі суди ЄДРСР по ${esc(codeTitle)} ↗</a>
-              </div>
-            </div>
-          `;
+          bannerHtml = `<div class="res-box res-info"><strong>Фільтр за статтею (${esc(codeTitle)}):</strong> пошук по категоріях спорів (без збігів у номерах справ та ID).<div class="btn-row" style="margin-top:6px;"><a class="btn sm" href="${radaLink}" target="_blank" rel="noopener noreferrer">Відкрити ${esc(codeTitle)} на Раді ↗</a><a class="btn sm" href="${edrsrArtLink}" target="_blank" rel="noopener noreferrer">Усі суди ЄДРСР ↗</a></div></div>`;
         } else if (mode === "smart" && smart) {
-          bannerHtml = `
-            <div class="res-box res-info">
-              <strong>Розумний розбір відкритого питання:</strong> знайдено маркери
-              ${smart.labels.length ? smart.labels.map((l) => `<span class="tag cat">${esc(l)}</span>`).join(" ") : ""}
-              ${smart.stems.slice(0, 5).map((st) => `<code>${esc(st)}*</code>`).join(", ")}
-              ${effType ? ` • форма: <strong>${esc(effType)}</strong>` : ""}. Результати відсортовано за релевантністю та датою.
-              <div class="btn-row" style="margin-top:6px;">
-                ${smart.laws.slice(0, 3).map((l) => `<a class="btn sm" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ↗</a>`).join("")}
-              </div>
-            </div>
-          `;
+          bannerHtml = `<div class="res-box res-info"><strong>Розумний розбір відкритого питання:</strong> ${smart.labels.map((l) => `<span class="tag cat">${esc(l)}</span>`).join(" ")} ${smart.stems.slice(0, 5).map((st) => `<code>${esc(st)}*</code>`).join(", ")}${effType ? ` • форма: <strong>${esc(effType)}</strong>` : ""}.<div class="btn-row" style="margin-top:6px;">${smart.laws.slice(0, 3).map((l) => `<a class="btn sm" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ↗</a>`).join("")}</div></div>`;
         }
 
         const shown = all.slice(0, searchLimit);
         if (!shown.length) {
-          const extraUkhvalaNote = effType === "ухвал"
-            ? " Щоденний індекс насамперед збирає підсумкові <strong>Постанови</strong> Верховного Суду (до 15 000 записів), тому окремі процесуальні <strong>Ухвали</strong> варто перевірити в повному ЄДРСР."
-            : " Спробуйте натиснути «Скинути фільтри» або відкрийте повний ЄДРСР.";
-          const link = /^\d{6,12}$/.test(q)
-            ? `https://reyestr.court.gov.ua/Review/${encodeURIComponent(q)}`
-            : `https://www.google.com/search?q=${encodeURIComponent("site:reyestr.court.gov.ua " + (smart ? smart.keywords.join(" ") : q))}`;
-          box.innerHTML = bannerHtml + `<div class="res-box res-warn"><strong>У локальній базі ВС збігів не знайдено («${esc(q || jFilter || tFilter)}»).</strong>${extraUkhvalaNote}<div class="btn-row"><a class="btn sm" href="${link}" target="_blank" rel="noopener noreferrer">Шукати в повному ЄДРСР ↗</a></div></div>`;
+          const extraNote = effType === "ухвал" ? " Щоденний індекс збирає насамперед підсумкові <strong>Постанови</strong> ВС — процесуальні <strong>Ухвали</strong> перевірте в повному ЄДРСР." : " Спробуйте натиснути «Скинути фільтри» або відкрийте повний ЄДРСР.";
+          const link = /^\d{6,12}$/.test(q) ? `https://reyestr.court.gov.ua/Review/${encodeURIComponent(q)}` : `https://www.google.com/search?q=${encodeURIComponent("site:reyestr.court.gov.ua " + (smart ? smart.keywords.join(" ") : q))}`;
+          box.innerHTML = bannerHtml + `<div class="res-box res-warn"><strong>У локальній базі ВС збігів не знайдено («${esc(q || jFilter || tFilter)}»).</strong>${extraNote}<div class="btn-row"><a class="btn sm" href="${link}" target="_blank" rel="noopener noreferrer">Шукати в повному ЄДРСР ↗</a></div></div>`;
           return;
         }
 
-        const moreBtn = all.length > shown.length
-          ? `<div class="btn-row" style="justify-content:center;"><button class="btn" id="btnShowMore" type="button">Показати ще 20 (показано ${shown.length} із ${all.length})</button></div>`
-          : "";
-
-        box.innerHTML = bannerHtml + `<div style="font-size:12px; color:var(--slate-700); margin-bottom:6px;">Знайдено записів у базі ВС: <strong>${all.length}</strong>${all.length > shown.length ? ` (показано перші ${shown.length})` : ""}</div>` +
+        const moreBtn = all.length > shown.length ? `<div class="btn-row" style="justify-content:center;"><button class="btn" id="btnShowMore" type="button">Показати ще 20 (показано ${shown.length} із ${all.length})</button></div>` : "";
+        box.innerHTML = bannerHtml + `<div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Знайдено записів у базі ВС: <strong>${all.length}</strong>${all.length > shown.length ? ` (показано перші ${shown.length})` : ""}</div>` +
           shown.map((m, idx) => `
             <div class="res-box res-ok">
               <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:flex-start;">
                 <div style="flex:1; min-width:220px;">
-                  <strong>Справа № ${esc(m.cause_num || "—")}</strong> <span style="font-size:12px; color:var(--slate-500);">(ID: ${esc(m.doc_id || "—")})</span>
+                  <strong>Справа № ${esc(m.cause_num || "—")}</strong> <span style="font-size:12px; color:var(--text-soft);">(ID: ${esc(m.doc_id || "—")})</span>
                   <div class="tags">
                     ${m.type ? `<span class="tag doc">${esc(m.type)}</span>` : ""}
                     ${m.justice ? `<span class="tag just">${esc(m.justice)}</span>` : ""}
                     ${m.category ? `<span class="tag cat">${highlightText(m.category, hiTerms)}</span>` : ""}
                   </div>
-                  <div style="font-size:12px; color:var(--slate-700);">${esc(m.court || "")} • від ${esc(fmtDateUA(m.date))}${m.judge ? " • Суддя: " + esc(m.judge) : ""}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${esc(m.court || "")} • від ${esc(fmtDateUA(m.date))}${m.judge ? " • Суддя: " + esc(m.judge) : ""}</div>
                 </div>
                 <div class="btn-row" style="margin-top:0;">
                   <a class="btn sm" href="${esc(m.url || ("https://reyestr.court.gov.ua/Review/" + m.doc_id))}" target="_blank" rel="noopener noreferrer">ЄДРСР ↗</a>
@@ -1080,97 +1152,10 @@
             </div>
           `).join("") + moreBtn;
 
-        box.querySelectorAll("button[data-cite]").forEach((b) => {
-          b.addEventListener("click", () => copyCitation(shown[Number(b.dataset.cite)]));
-        });
-        box.querySelectorAll("button[data-add]").forEach((b) => {
-          b.addEventListener("click", () => addRecordToTracker(shown[Number(b.dataset.add)], "База ВС ДСАУ", b));
-        });
+        box.querySelectorAll("button[data-cite]").forEach((b) => b.addEventListener("click", () => copyCitation(shown[Number(b.dataset.cite)])));
+        box.querySelectorAll("button[data-add]").forEach((b) => b.addEventListener("click", () => addRecordToTracker(shown[Number(b.dataset.add)], "База ВС ДСАУ", b)));
         const moreEl = document.getElementById("btnShowMore");
-        if (moreEl) {
-          moreEl.addEventListener("click", () => { searchLimit += 20; renderSearch(true); });
-        }
-      }
-
-      // Автовитяг статей 12 кодексів та законів України з тексту постанови чи відповіді ШІ
-      const FULL_CODE_NAMES = [
-        { rx: /кримінальн[а-яіїєґ]*\s+процесуальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "кпк" },
-        { rx: /кримінальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "кк" },
-        { rx: /цивільн[а-яіїєґ]*\s+процесуальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "цпк" },
-        { rx: /цивільн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "цк" },
-        { rx: /сімейн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "ск" },
-        { rx: /земельн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "зк" },
-        { rx: /господарськ[а-яіїєґ]*\s+процесуальн[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "гпк" },
-        { rx: /господарськ[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "гк" },
-        { rx: /кодекс[а-яіїєґ]*\s+адміністративн[а-яіїєґ]*\s+судочинств[а-яіїєґ]*/i, key: "кас" },
-        { rx: /податков[а-яіїєґ]*\s+кодекс[а-яіїєґ]*/i, key: "пк" },
-        { rx: /кодекс[а-яіїєґ]*\s+законів\s+про\s+прац[а-яіїєґ]*/i, key: "кзпп" },
-        { rx: /кодекс[а-яіїєґ]*\s+україни\s+про\s+адміністративн[а-яіїєґ]*\s+правопорушен/i, key: "купап" }
-      ];
-
-      const KNOWN_LAWS = {
-        "4434-ix": { title: "Закон № 4434-IX (поновлення позовної давності з 04.09.2025)", rada: "4434-20", warn: "Перевірте дату спору: перебіг позовної давності поновлено з 04.09.2025." },
-        "389-viii": { title: "Закон № 389-VIII «Про правовий режим воєнного стану»", rada: "389-19", warn: "Спецнорми воєнного стану — перевіряйте редакцію на конкретну дату." },
-        "2297-vi": { title: "Закон № 2297-VI «Про захист персональних даних»", rada: "2297-17", warn: "" },
-        "1023-xii": { title: "Закон № 1023-XII «Про захист прав споживачів»", rada: "1023-12", warn: "" },
-        "2073-ix": { title: "Закон № 2073-IX «Про адміністративну процедуру»", rada: "2073-20", warn: "" },
-        "1706-vii": { title: "Закон № 1706-VII «Про права ВПО»", rada: "1706-18", warn: "" },
-        "2923-ix": { title: "Закон № 2923-IX (компенсація за знищене/пошкоджене житло)", rada: "2923-20", warn: "" }
-      };
-
-      function getNormWarning(codeKey, art) {
-        const k = codeKey.replace(/у$/, "");
-        if (k === "цк" && ["257", "261", "267"].includes(art)) return "Увага: перевірте вплив воєнного стану та Закону № 4434-IX (поновлення позовної давності з 04.09.2025).";
-        if (k === "кк" && ["185", "186", "187", "189", "190", "191"].includes(art)) return "Увага: перевірте чинну редакцію ч. 4 (вчинення в умовах воєнного стану).";
-        if (k === "гк") return "Увага: обов'язково перевірте актуальний статус дії Господарського кодексу України на zakon.rada.gov.ua!";
-        return "";
-      }
-
-      function extractLegalNorms(rawText) {
-        let normText = String(rawText || "");
-        FULL_CODE_NAMES.forEach((fc) => { normText = normText.replace(fc.rx, fc.key.toUpperCase()); });
-
-        const found = new Map();
-        // 1. Статті кодексів: "ст. 257 ЦК України", "ст. ст. 257, 261, 625 ЦК України", "ч. 2 ст. 186 КК"
-        const rxArt = /(?:ст\.?\s*ст\.?|статт[яіїюямие]*|ст\.?)\s*(\d{1,4}(?:-\d+)?(?:\s*(?:,|та|і)\s*\d{1,4}(?:-\d+)?){0,6})\s*(кку?|кпку?|цку?|цпку?|ску?|кзпп|зку?|гку?|гпку?|касу?|пку?|купап)(?:\s+україни)?/gi;
-        let m;
-        while ((m = rxArt.exec(normText))) {
-          const codeKey = m[2].toLowerCase();
-          const cm = CODES[codeKey];
-          if (!cm) continue;
-          const arts = m[1].split(/(?:,|та|і)/i).map((x) => x.trim()).filter((x) => /^\d{1,4}(?:-\d+)?$/.test(x));
-          arts.forEach((art) => {
-            const id = `${cm.rada}:${art}`;
-            if (!found.has(id)) {
-              found.set(id, {
-                title: `ст. ${art} ${cm.name}`,
-                url: `https://zakon.rada.gov.ua/laws/show/${cm.rada}#Text`,
-                warn: getNormWarning(codeKey, art),
-                kind: "Кодекс"
-              });
-            }
-          });
-        }
-
-        // 2. Закони за номером: "Закон № 4434-IX", "№ 389-VIII", "№ 2297-VI"
-        const rxLaw = /(?:закон[а-яіїєґ]*\s*(?:україни)?[^\n.;]{0,40}?)?№\s*(\d{3,4}-[ivx]+)/gi;
-        while ((m = rxLaw.exec(rawText))) {
-          const numRaw = m[1].toUpperCase();
-          const numKey = numRaw.toLowerCase();
-          const id = `law:${numKey}`;
-          if (!found.has(id)) {
-            const known = KNOWN_LAWS[numKey];
-            found.set(id, {
-              title: known ? known.title : `Закон України № ${numRaw}`,
-              url: known
-                ? `https://zakon.rada.gov.ua/laws/show/${known.rada}#Text`
-                : `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua " + numRaw)}`,
-              warn: known ? known.warn : "Перевірте чинну редакцію цього закону на офіційному порталі ВРУ.",
-              kind: "Закон"
-            });
-          }
-        }
-        return Array.from(found.values());
+        if (moreEl) moreEl.addEventListener("click", () => { searchLimit += 20; renderSearch(true); });
       }
 
       function runAiAudit() {
@@ -1190,9 +1175,10 @@
         const norms = extractLegalNorms(text);
 
         if (!list.length && !norms.length) {
-          box.innerHTML = `<div class="res-box res-info">У тексті не знайдено ні номерів справ (<code>XXX/XXXX/XX</code>), ні згадок статей кодексів чи законів (<code>ст. 625 ЦК</code>, <code>№ 4434-IX</code>).</div>`;
+          box.innerHTML = `<div class="res-box res-info">У тексті не знайдено ні номерів справ (<code>XXX/XXXX/XX</code>), ні згадок статей кодексів чи законів.</div>`;
           return;
         }
+        markStage("audit");
 
         let ok = 0; const hits = [];
         const casesHtml = list.length ? list.map((cite) => {
@@ -1212,9 +1198,8 @@
               <strong>Автовитяг норм НПА з тексту: знайдено ${norms.length}</strong>
               <button class="btn sm primary" id="btnAddAllNorms" type="button">+ Додати всі норми в протокол</button>
             </div>
-            <div style="font-size:12px; color:var(--slate-700); margin-top:4px;">Відкрийте кожну норму на <code>zakon.rada.gov.ua</code>, щоб звірити чинну редакцію на дату спору:</div>
             ${norms.map((n, ni) => `
-              <div class="mini-case" style="background:#fff; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div class="mini-case" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
                 <div style="flex:1; min-width:200px;">
                   <span class="tag just">${esc(n.kind)}</span> <strong>${esc(n.title)}</strong>
                   ${n.warn ? `<div style="color:var(--amber); margin-top:3px;">⚠ ${esc(n.warn)}</div>` : ""}
@@ -1228,28 +1213,16 @@
           </div>
         ` : "";
 
-        const summaryBar = `<div class="res-box res-info"><strong>Підсумок аналізу тексту:</strong> номерів справ — <strong>${list.length}</strong>${list.length ? ` (підтверджено: <strong style="color:var(--green);">${ok}</strong>, перевірити: <strong style="color:var(--red);">${list.length - ok}</strong>)` : ""} • витягнуто статей/законів НПА — <strong>${norms.length}</strong></div>`;
+        box.innerHTML = `<div class="res-box res-info"><strong>Підсумок аналізу:</strong> номерів справ — <strong>${list.length}</strong>${list.length ? ` (підтверджено: <strong style="color:var(--green);">${ok}</strong>, перевірити: <strong style="color:var(--red);">${list.length - ok}</strong>)` : ""} • витягнуто статей/законів НПА — <strong>${norms.length}</strong></div>` + casesHtml + normsHtml;
 
-        box.innerHTML = summaryBar + casesHtml + normsHtml;
-
-        box.querySelectorAll("button[data-aicite]").forEach((b) => {
-          b.addEventListener("click", () => copyCitation(hits[Number(b.dataset.aicite)]));
-        });
-        box.querySelectorAll("button[data-aiadd]").forEach((b) => {
-          b.addEventListener("click", () => addRecordToTracker(hits[Number(b.dataset.aiadd)], "Аудит тексту", b));
-        });
+        box.querySelectorAll("button[data-aicite]").forEach((b) => b.addEventListener("click", () => copyCitation(hits[Number(b.dataset.aicite)])));
+        box.querySelectorAll("button[data-aiadd]").forEach((b) => b.addEventListener("click", () => addRecordToTracker(hits[Number(b.dataset.aiadd)], "Аудит тексту", b)));
         box.querySelectorAll("button[data-normadd]").forEach((b) => {
           b.addEventListener("click", () => {
             const n = norms[Number(b.dataset.normadd)];
-            if (state.sources.some((s) => s.title === n.title)) {
-              toast("Ця норма вже є у протоколі");
-              b.textContent = "✓ У протоколі"; b.className = "btn sm added";
-              return;
-            }
-            state.sources.push({ title: n.title, level: "1", checkedAt: new Date().toISOString().slice(0, 10), url: n.url, note: n.warn || "Автовитяг з тексту рішення (перевірити редакцію)" });
-            save(); renderTracker();
-            b.textContent = "✓ У протоколі"; b.className = "btn sm added";
-            toast("Норму додано у протокол");
+            if (state.sources.some((s) => s.title === n.title)) { toast("Ця норма вже є у протоколі"); b.textContent = "✓ У протоколі"; b.className = "btn sm added"; return; }
+            state.sources.push({ title: n.title, level: "1", checkedAt: new Date().toISOString().slice(0, 10), url: n.url, note: n.warn || "Автовитяг з тексту рішення" });
+            markStage("laws"); save(); renderTracker(); b.textContent = "✓ У протоколі"; b.className = "btn sm added"; toast("Норму додано у протокол");
           });
         });
         const addAllBtn = document.getElementById("btnAddAllNorms");
@@ -1263,7 +1236,7 @@
                 added++;
               }
             });
-            save(); renderTracker();
+            markStage("laws"); save(); renderTracker();
             toast(added ? `Додано норм НПА: ${added}` : "Усі знайдені норми вже є у протоколі");
           });
         }
@@ -1274,54 +1247,49 @@
         .then((data) => {
           if (data && Array.isArray(data.records) && data.records.length) {
             edrsrIndex = preindexRecords(data.records);
-            const label = `База ВС: ${edrsrIndex.length} записів (оновлено ${data.updated_at || ""})`;
-            document.getElementById("indexBadge").textContent = label;
+            document.getElementById("indexBadge").textContent = `База ВС: ${edrsrIndex.length} записів`;
             document.getElementById("routeIndexStatus").textContent = `База ВС: ${edrsrIndex.length} записів`;
+            renderKpiDashboard(data.updated_at || "");
             if (lastRouteQuery) renderRouteResult();
             if ((document.getElementById("edrsrQuery").value || "").trim()) renderSearch(true);
           } else {
-            document.getElementById("indexBadge").textContent = `База індексу: ${edrsrIndex.length} записи (демо)`;
+            document.getElementById("indexBadge").textContent = `Демо-база: ${edrsrIndex.length} записи`;
             document.getElementById("routeIndexStatus").textContent = `Демо-база: ${edrsrIndex.length} записи`;
+            renderKpiDashboard("демо");
           }
         })
         .catch(() => {
-          document.getElementById("indexBadge").textContent = `База індексу: ${edrsrIndex.length} записи (демо)`;
+          document.getElementById("indexBadge").textContent = `Демо-база: ${edrsrIndex.length} записи`;
           document.getElementById("routeIndexStatus").textContent = `Демо-база: ${edrsrIndex.length} записи`;
+          renderKpiDashboard("демо");
         });
 
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        save(); applyTheme();
+      });
       document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
       const qVal = () => (document.getElementById("quickQuery").value || "").trim();
 
       document.getElementById("btnBuildRoute").addEventListener("click", renderRouteResult);
-      document.getElementById("quickQuery").addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); renderRouteResult(); }
-      });
-      document.querySelectorAll("#demoQuestions .chip").forEach((c) => c.addEventListener("click", () => {
-        document.getElementById("quickQuery").value = c.dataset.q;
-        renderRouteResult();
-      }));
+      document.getElementById("quickQuery").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); renderRouteResult(); } });
+      document.querySelectorAll("#demoQuestions .chip").forEach((c) => c.addEventListener("click", () => { document.getElementById("quickQuery").value = c.dataset.q; renderRouteResult(); }));
 
       document.getElementById("btnQuickSC").addEventListener("click", () => {
-        document.getElementById("justiceFilter").value = "";
-        document.getElementById("typeFilter").value = "";
+        document.getElementById("justiceFilter").value = ""; document.getElementById("typeFilter").value = "";
         autoSetJustice = false; autoSetType = false;
         document.getElementById("edrsrQuery").value = qVal();
-        switchTab("tracker");
-        renderSearch();
+        switchTab("tracker"); renderSearch();
       });
-      document.getElementById("btnQuickRada").addEventListener("click", () => window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua " + qVal())}` : "https://zakon.rada.gov.ua/", "_blank"));
+      document.getElementById("btnQuickRada").addEventListener("click", () => { markStage("laws"); window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:zakon.rada.gov.ua " + qVal())}` : "https://zakon.rada.gov.ua/", "_blank"); });
       document.getElementById("btnQuickSupreme").addEventListener("click", () => window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:supreme.court.gov.ua " + qVal())}` : "https://supreme.court.gov.ua/", "_blank"));
       document.getElementById("btnQuickEdrsr").addEventListener("click", () => window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:reyestr.court.gov.ua " + qVal())}` : "https://reyestr.court.gov.ua/", "_blank"));
       document.getElementById("btnQuickHudoc").addEventListener("click", () => window.open(qVal() ? `https://www.google.com/search?q=${encodeURIComponent("site:hudoc.echr.coe.int Ukraine " + qVal())}` : "https://hudoc.echr.coe.int/", "_blank"));
 
       document.getElementById("btnSearchSC").addEventListener("click", () => renderSearch(false));
       document.getElementById("btnResetSearch").addEventListener("click", () => {
-        document.getElementById("edrsrQuery").value = "";
-        document.getElementById("justiceFilter").value = "";
-        document.getElementById("typeFilter").value = "";
-        autoSetJustice = false; autoSetType = false;
-        renderSearch(false);
-        toast("Фільтри скинуто");
+        document.getElementById("edrsrQuery").value = ""; document.getElementById("justiceFilter").value = ""; document.getElementById("typeFilter").value = "";
+        autoSetJustice = false; autoSetType = false; renderSearch(false); toast("Фільтри скинуто");
       });
       document.getElementById("justiceFilter").addEventListener("change", () => { autoSetJustice = false; renderSearch(false); });
       document.getElementById("typeFilter").addEventListener("change", () => { autoSetType = false; renderSearch(false); });
@@ -1331,11 +1299,8 @@
         window.open(/^\d{6,12}$/.test(q) ? `https://reyestr.court.gov.ua/Review/${encodeURIComponent(q)}` : "https://reyestr.court.gov.ua/", "_blank");
       });
       document.querySelectorAll("#topicChips .chip").forEach((c) => c.addEventListener("click", () => {
-        document.getElementById("justiceFilter").value = "";
-        document.getElementById("typeFilter").value = "";
-        autoSetJustice = false; autoSetType = false;
-        document.getElementById("edrsrQuery").value = c.dataset.q;
-        renderSearch(false);
+        document.getElementById("justiceFilter").value = ""; document.getElementById("typeFilter").value = "";
+        autoSetJustice = false; autoSetType = false; document.getElementById("edrsrQuery").value = c.dataset.q; renderSearch(false);
       }));
 
       document.getElementById("btnAuditAI").addEventListener("click", runAiAudit);
@@ -1347,54 +1312,50 @@
       });
       document.getElementById("btnDemoAI").addEventListener("click", () => {
         const real = (edrsrIndex[0] && edrsrIndex[0].cause_num) ? edrsrIndex[0].cause_num : "903/602/24";
-        document.getElementById("aiText").value = `За практикою Верховного Суду у справі № ${real}, суд перевіряє чинну редакцію норми на дату правовідносин. Водночас у вигаданій постанові ВС у справі № 755/99999/26 суд нібито скасував позовну давність.`;
+        document.getElementById("aiText").value = `За практикою Верховного Суду у справі № ${real}, суд перевіряє чинну редакцію норми (ст. 625 ЦК України) на дату правовідносин. Водночас у вигаданій постанові ВС у справі № 755/99999/26 суд нібито скасував позовну давність.`;
         runAiAudit();
       });
 
       document.getElementById("addSourceForm").addEventListener("submit", (e) => {
         e.preventDefault();
         state.sources.push({
-          title: document.getElementById("srcTitle").value.trim(),
-          level: document.getElementById("srcLevel").value,
-          url: document.getElementById("srcUrl").value.trim(),
-          note: document.getElementById("srcNote").value.trim(),
+          title: document.getElementById("srcTitle").value.trim(), level: document.getElementById("srcLevel").value,
+          url: document.getElementById("srcUrl").value.trim(), note: document.getElementById("srcNote").value.trim(),
           checkedAt: new Date().toISOString().slice(0, 10)
         });
         e.target.reset(); save(); renderTracker(); toast("Джерело додано");
       });
 
       document.getElementById("btnCopyReport").addEventListener("click", () => {
-        const total = STEPS.reduce((a, s) => a + s.items.length, 0);
-        const done = Object.values(state.checks).filter(Boolean).length;
-        const pct = Math.round((done / total) * 100);
-        const activeFlags = [state.flags.ai ? "Залучався ШІ" : "", state.flags.martial ? "Воєнний стан" : "", state.flags.echr ? "ЄСПЛ/ЄС" : ""].filter(Boolean).join(", ");
+        markStage("report");
+        const doneRisks = RISK_CHECKS.filter((r) => state.risks[r.id]).length;
         const lines = [
-          `ПРОТОКОЛ ВЕРИФІКАЦІЇ ПРАВОВОГО ПОШУКУ (ІПП № 20, v2.5)`,
-          `Кейс: ${state.caseCode || "—"} | Галузь: ${state.caseBranch}`,
+          `ПРОТОКОЛ ВЕРИФІКАЦІЇ ПРАВОВОГО ПОШУКУ (ІПП № 20, v2.6)`,
+          `Кейс (анонімізовано): ${state.caseCode || "—"} | Галузь: ${state.caseBranch}`,
           state.lastQuestion ? `Юридичне питання: ${state.lastQuestion}` : "",
           `Дати: виникнення ${fmtDateUA(state.caseDate)}, порушення ${fmtDateUA(state.caseDisputeDate)}`,
-          activeFlags ? `Спецмаркери: ${activeFlags}` : "",
-          `Чек-лист верифікації: ${done} / ${total} (${pct}%)`,
+          `Світлофор ризиків: ${doneRisks} / ${RISK_CHECKS.length} (${doneRisks === RISK_CHECKS.length ? "ВЕРИФІКОВАНО" : "ЧЕРНЕТКА"})`,
           ``,
-          `ПЕРЕВІРЕНІ ДЖЕРЕЛА (${state.sources.length}):`,
-          ...state.sources.map((s, i) => `${i + 1}. [Рівень ${s.level}] ${s.title} (${s.checkedAt}) ${s.url || ""} ${s.note ? "— " + s.note : ""}`)
+          `ВЕРИФІКОВАНІ ДЖЕРЕЛА (${state.sources.length}):`,
+          ...state.sources.map((s, i) => `${i + 1}. [Рівень ${s.level}] ${s.title} (${fmtDateUA(s.checkedAt)}) ${s.url || ""} ${s.note ? "— " + s.note : ""}`)
         ].filter((x) => x !== "");
-        navigator.clipboard.writeText(lines.join("\n")).then(() => toast("Протокол скопійовано")).catch(() => toast("Не вдалося скопіювати"));
+        navigator.clipboard.writeText(lines.join("\n")).then(() => toast("Компактний протокол скопійовано")).catch(() => toast("Не вдалося скопіювати"));
       });
 
       document.getElementById("btnPrint").addEventListener("click", () => {
-        document.getElementById("passportDetails").open = true;
-        document.getElementById("checklistDetails").open = true;
+        markStage("report");
+        buildCleanPrintSheet();
         window.print();
       });
       document.getElementById("btnExportJson").addEventListener("click", () => {
+        markStage("report");
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${state.caseCode || "protocol"}.json`; a.click();
       });
       document.getElementById("btnClearTracker").addEventListener("click", () => { state.sources = []; save(); renderTracker(); toast("Трекер очищено"); });
-      document.getElementById("btnResetChecks").addEventListener("click", () => { state.checks = {}; save(); renderSteps(); renderProgress(); toast("Позначки скинуто"); });
+
       document.getElementById("btnLoadDemo").addEventListener("click", () => {
-        state.caseCode = "CASE-2026-DEMO"; state.caseBranch = "Цивільне / договірне право";
+        state.caseCode = "CREDIT-2026-01"; state.caseBranch = "Цивільне / договірне право";
         state.caseDate = "2023-05-10"; state.caseDisputeDate = "2026-02-15";
         state.flags = { ai: true, martial: true, echr: false };
         document.getElementById("caseCode").value = state.caseCode;
@@ -1404,7 +1365,7 @@
         document.getElementById("flagAI").checked = true;
         document.getElementById("flagMartial").checked = true;
         document.getElementById("flagEchr").checked = false;
-        save(); renderPassportSummary(); toast("Приклад завантажено");
+        save(); renderPassportSummary(); toast("Приклад кейсу завантажено");
       });
 
       ["caseCode", "caseBranch", "caseDate", "caseDisputeDate"].forEach((id) => {
@@ -1418,12 +1379,13 @@
       });
 
       load();
+      applyTheme();
       ["caseCode", "caseBranch", "caseDate", "caseDisputeDate"].forEach((id) => { if (state[id]) document.getElementById(id).value = state[id]; });
       document.getElementById("flagAI").checked = Boolean(state.flags.ai);
       document.getElementById("flagMartial").checked = Boolean(state.flags.martial);
       document.getElementById("flagEchr").checked = Boolean(state.flags.echr);
       if (state.lastQuestion) document.getElementById("quickQuery").value = state.lastQuestion;
-      renderSteps();
+      renderKpiDashboard("демо");
       renderTracker();
     })();
   </script>
